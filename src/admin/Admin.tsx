@@ -4,11 +4,12 @@
    O token fica só na aba (sessionStorage) e some ao fechar. */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../landing/supabase-publico';
+import { BlocoOrigem, Campo, Expansivel, fmtCompleta } from './Detalhes';
 
 type Periodo = 'hoje' | '7d' | '30d';
 type Evento = { origem: string; tipo: 'visita' | 'whatsapp' | 'compra'; n: number; visitantes: number };
 type Contagem = { origem: string; n: number };
-type Conversao = { quando: string; tipo: 'cadastro' | 'compra'; nome: string; telefone: string; plano: string | null; origem: string | null };
+type Conversao = { quando: string; tipo: 'cadastro' | 'compra'; nome: string; telefone: string; plano: string | null; origem: string | null; email?: string | null; situacao?: string | null; data_final_plano?: string | null; ultimo_acesso?: string | null; ultima_mensagem?: string | null; dias_teste?: number | null; criou_senha?: boolean | null };
 type Ultimo = { quando: string; tipo: 'visita' | 'whatsapp' | 'compra'; origem: string | null; referrer_host: string | null; pagina: string | null; fbclid: boolean; oferta: string | null };
 type Resumo = { desde: string; eventos: Evento[]; ultimos?: Ultimo[]; cadastros: Contagem[]; compras: Contagem[]; conversoes: Conversao[] };
 
@@ -26,6 +27,7 @@ function rotuloOrigem(origem: string | null | undefined): string {
   if (fonte === 'facebook' || fonte === 'fb') return anuncio ? 'Facebook anúncio' : 'Facebook orgânico';
   if (fonte === 'meta') return 'Meta (Instagram ou Facebook, não dá para separar)';
   if (fonte === 'google') return meio === 'organico' || !meio ? 'Google (busca)' : 'Google anúncio';
+  if (fonte.startsWith('afil')) return 'Afiliado';
   if (fonte === 'whatsapp') return 'WhatsApp (link compartilhado)';
   if (fonte === 'direto' || fonte === 'site' || fonte === 'painel') return 'Direto ou sem marcação';
   if (fonte === 'youtube' || fonte === 'tiktok' || fonte === 'x') return fonte === 'x' ? 'X (Twitter)' : fonte[0].toUpperCase() + fonte.slice(1);
@@ -384,61 +386,85 @@ export default function Admin() {
           />
 
           <section className="rounded-2xl border border-white/10 bg-white/[0.03]">
-            <h2 className="border-b border-white/10 px-4 py-3 text-sm font-semibold text-white">Últimas conversões</h2>
+            <h2 className="border-b border-white/10 px-4 py-3 text-sm font-semibold text-white">
+              Últimas conversões <span className="font-normal text-slate-500">(toque para ver os detalhes)</span>
+            </h2>
             {resumo.conversoes.length === 0 ? (
               <p className="px-4 py-6 text-sm text-slate-400">Nenhum cadastro ou compra neste período.</p>
             ) : (
               <ul className="divide-y divide-white/5">
                 {resumo.conversoes.map((c, i) => (
-                  <li key={i} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3 text-sm">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                            c.tipo === 'compra' ? 'bg-amber-400 text-black' : 'bg-white/10 text-slate-200'
-                          }`}
-                        >
-                          {c.tipo === 'compra' ? 'Compra' : 'Cadastro'}
-                        </span>
-                        <span className="truncate text-slate-100">{c.nome || 'Sem nome'}</span>
-                        <span className="text-slate-500">{c.telefone}</span>
-                      </div>
-                      <div className="mt-0.5 text-xs text-slate-400">
-                        {fmtData(c.quando)} · {c.plano || 'sem plano'}
-                      </div>
-                    </div>
-                    <div className="text-right text-xs text-slate-300">
-                      <div className="font-medium">{rotuloOrigem(c.origem)}</div>
-                      <div className="max-w-[260px] text-slate-500">{c.origem && c.origem.includes('|') ? rotuloLink(c.origem) : ''}</div>
-                    </div>
-                  </li>
+                  <Expansivel
+                    key={i}
+                    resumo={
+                      <>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                                c.tipo === 'compra' ? 'bg-amber-400 text-black' : 'bg-white/10 text-slate-200'
+                              }`}
+                            >
+                              {c.tipo === 'compra' ? 'Compra' : 'Cadastro'}
+                            </span>
+                            <span className="text-slate-100">{c.nome || 'Sem nome'}</span>
+                            <span className="text-slate-400">{c.telefone}</span>
+                          </div>
+                          <div className="mt-0.5 text-xs text-slate-400">
+                            {fmtData(c.quando)} · {c.plano || 'sem plano'}
+                          </div>
+                        </div>
+                        <div className="max-w-[260px] text-right text-xs font-medium text-slate-300">{rotuloOrigem(c.origem)}</div>
+                      </>
+                    }
+                  >
+                    <Campo nome="Nome">{c.nome || 'Sem nome'}</Campo>
+                    <Campo nome="Telefone">{c.telefone || '-'}</Campo>
+                    <Campo nome="E-mail">{c.email || '-'}</Campo>
+                    <Campo nome={c.tipo === 'compra' ? 'Compra em' : 'Cadastro em'}>{fmtCompleta(c.quando)}</Campo>
+                    <Campo nome="Plano">{c.plano || 'sem plano'}</Campo>
+                    <Campo nome="Situação">{c.situacao || '-'}</Campo>
+                    {c.data_final_plano && <Campo nome="Plano vale até">{fmtCompleta(c.data_final_plano)}</Campo>}
+                    {c.dias_teste != null && c.tipo === 'cadastro' && <Campo nome="Dias de teste restantes">{c.dias_teste}</Campo>}
+                    <Campo nome="Mandou mensagem no WhatsApp">{c.ultima_mensagem ? fmtCompleta(c.ultima_mensagem) : 'ainda não'}</Campo>
+                    <Campo nome="Último acesso ao painel">{c.ultimo_acesso ? fmtCompleta(c.ultimo_acesso) : 'nunca'}</Campo>
+                    <Campo nome="Criou senha no painel">{c.criou_senha ? 'sim' : 'não'}</Campo>
+                    <BlocoOrigem origem={c.origem} info={{ rotulo: rotuloOrigem(c.origem), detalhe: rotuloLink(c.origem) }} />
+                  </Expansivel>
                 ))}
               </ul>
             )}
           </section>
 
           <section className="rounded-2xl border border-white/10 bg-white/[0.03]">
-            <h2 className="border-b border-white/10 px-4 py-3 text-sm font-semibold text-white">Últimas visitas e cliques</h2>
+            <h2 className="border-b border-white/10 px-4 py-3 text-sm font-semibold text-white">
+              Últimas visitas e cliques <span className="font-normal text-slate-500">(toque para ver os detalhes)</span>
+            </h2>
             {!resumo.ultimos || resumo.ultimos.length === 0 ? (
               <p className="px-4 py-6 text-sm text-slate-400">Nenhuma visita registrada neste período.</p>
             ) : (
               <ul className="divide-y divide-white/5">
                 {resumo.ultimos.map((u, i) => (
-                  <li key={i} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 px-4 py-3 text-sm">
-                    <div>
-                      <div className="font-medium text-slate-100">{NOME_TIPO[u.tipo]}</div>
-                      <div className="text-xs text-slate-400">
-                        {fmtData(u.quando)}
-                        {u.pagina && u.pagina !== '/' ? ` · entrou por ${u.pagina}` : ''}
-                        {u.referrer_host ? ` · veio de ${u.referrer_host}` : ''}
-                        {u.fbclid ? ' · clique da Meta' : ''}
-                      </div>
-                    </div>
-                    <div className="max-w-[280px] text-right text-xs text-slate-300">
-                      <div className="font-medium">{rotuloOrigem(u.origem)}</div>
-                      <div className="text-slate-500">{u.origem && u.origem.includes('|') ? rotuloLink(u.origem) : ''}</div>
-                    </div>
-                  </li>
+                  <Expansivel
+                    key={i}
+                    resumo={
+                      <>
+                        <div>
+                          <div className="font-medium text-slate-100">{NOME_TIPO[u.tipo]}</div>
+                          <div className="text-xs text-slate-400">{fmtData(u.quando)}</div>
+                        </div>
+                        <div className="max-w-[260px] text-right text-xs font-medium text-slate-300">{rotuloOrigem(u.origem)}</div>
+                      </>
+                    }
+                  >
+                    <Campo nome="Quando">{fmtCompleta(u.quando)}</Campo>
+                    <Campo nome="O que fez">{NOME_TIPO[u.tipo]}</Campo>
+                    <Campo nome="Página de entrada">{u.pagina || '/'}</Campo>
+                    <Campo nome="Veio do site">{u.referrer_host || 'nenhum (abriu direto ou o app escondeu a origem)'}</Campo>
+                    {u.fbclid && <Campo nome="Clique da Meta">Sim, veio de um clique do Instagram ou Facebook</Campo>}
+                    {u.oferta && <Campo nome="Oferta clicada">{u.oferta}</Campo>}
+                    <BlocoOrigem origem={u.origem} info={{ rotulo: rotuloOrigem(u.origem), detalhe: rotuloLink(u.origem) }} />
+                  </Expansivel>
                 ))}
               </ul>
             )}

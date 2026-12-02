@@ -1,4 +1,4 @@
-import tailwindcss from '@tailwindcss/vite';
+﻿import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
@@ -12,6 +12,8 @@ export default defineConfig(() => {
         input: {
           main: path.resolve(import.meta.dirname, 'index.html'),
           obrigado: path.resolve(import.meta.dirname, 'obrigado/index.html'),
+          // Painel /admin (origem das visitas): não indexado, sem Pixel, exige login de admin
+          admin: path.resolve(import.meta.dirname, 'admin/2026/index.html'),
         },
       },
     },

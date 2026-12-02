@@ -9,7 +9,8 @@ type Periodo = 'hoje' | '7d' | '30d';
 type Evento = { origem: string; tipo: 'visita' | 'whatsapp' | 'compra'; n: number; visitantes: number };
 type Contagem = { origem: string; n: number };
 type Conversao = { quando: string; tipo: 'cadastro' | 'compra'; nome: string; telefone: string; plano: string | null; origem: string | null };
-type Resumo = { desde: string; eventos: Evento[]; cadastros: Contagem[]; compras: Contagem[]; conversoes: Conversao[] };
+type Ultimo = { quando: string; tipo: 'visita' | 'whatsapp' | 'compra'; origem: string | null; referrer_host: string | null; pagina: string | null; fbclid: boolean; oferta: string | null };
+type Resumo = { desde: string; eventos: Evento[]; ultimos?: Ultimo[]; cadastros: Contagem[]; compras: Contagem[]; conversoes: Conversao[] };
 
 const TOKEN = 'fs_admin_token';
 
@@ -31,14 +32,22 @@ function rotuloOrigem(origem: string | null | undefined): string {
   return `Outros: ${fonte.replace(/-/g, '.')}`;
 }
 
-/** "instagram|bio|perfil|joao" -> "Instagram · bio · perfil · joao". Sem campanha, fica o próprio rótulo. */
+const MEIOS: Record<string, string> = { bio: 'link da bio', story: 'story', stories: 'story', reel: 'reel', reels: 'reel', organico: 'orgânico', social: 'orgânico', anuncio: 'anúncio', ads: 'anúncio', cpc: 'anúncio' };
+
+/** Detalhe do link: "instagram|bio|perfil|joao" -> "Instagram · link da bio · campanha: perfil · publicação/anúncio: joao". */
 function rotuloLink(origem: string | null | undefined): string {
   if (!origem || origem === 'sem') return 'Sem registro';
-  const partes = origem.split('|').filter(Boolean);
-  if (partes.length <= 1 || ['direto', 'site', 'painel'].includes(partes[0])) return rotuloOrigem(origem);
+  const [fonte, meio, campanha, conteudo] = origem.split('|');
+  if (!meio && !campanha && !conteudo) return rotuloOrigem(origem);
+  if (['direto', 'site', 'painel'].includes(fonte)) return rotuloOrigem(origem);
+  const partes = [fonte[0].toUpperCase() + fonte.slice(1)];
+  if (meio) partes.push(MEIOS[meio] ?? meio);
+  if (campanha) partes.push(`campanha: ${campanha}`);
+  if (conteudo) partes.push(`publicação/anúncio: ${conteudo}`);
   return partes.join(' · ');
 }
 
+const NOME_TIPO: Record<Ultimo['tipo'], string> = { visita: 'Visita', whatsapp: 'Clicou no WhatsApp', compra: 'Clicou em comprar' };
 /* ---------- acesso ---------- */
 
 class ErroAcesso extends Error {
@@ -400,7 +409,7 @@ export default function Admin() {
                     </div>
                     <div className="text-right text-xs text-slate-300">
                       <div className="font-medium">{rotuloOrigem(c.origem)}</div>
-                      <div className="text-slate-500">{c.origem && c.origem.includes('|') ? rotuloLink(c.origem) : ''}</div>
+                      <div className="max-w-[260px] text-slate-500">{c.origem && c.origem.includes('|') ? rotuloLink(c.origem) : ''}</div>
                     </div>
                   </li>
                 ))}
@@ -408,6 +417,32 @@ export default function Admin() {
             )}
           </section>
 
+          <section className="rounded-2xl border border-white/10 bg-white/[0.03]">
+            <h2 className="border-b border-white/10 px-4 py-3 text-sm font-semibold text-white">Últimas visitas e cliques</h2>
+            {!resumo.ultimos || resumo.ultimos.length === 0 ? (
+              <p className="px-4 py-6 text-sm text-slate-400">Nenhuma visita registrada neste período.</p>
+            ) : (
+              <ul className="divide-y divide-white/5">
+                {resumo.ultimos.map((u, i) => (
+                  <li key={i} className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 px-4 py-3 text-sm">
+                    <div>
+                      <div className="font-medium text-slate-100">{NOME_TIPO[u.tipo]}</div>
+                      <div className="text-xs text-slate-400">
+                        {fmtData(u.quando)}
+                        {u.pagina && u.pagina !== '/' ? ` · entrou por ${u.pagina}` : ''}
+                        {u.referrer_host ? ` · veio de ${u.referrer_host}` : ''}
+                        {u.fbclid ? ' · clique da Meta' : ''}
+                      </div>
+                    </div>
+                    <div className="max-w-[280px] text-right text-xs text-slate-300">
+                      <div className="font-medium">{rotuloOrigem(u.origem)}</div>
+                      <div className="text-slate-500">{u.origem && u.origem.includes('|') ? rotuloLink(u.origem) : ''}</div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
           <p className="text-xs leading-relaxed text-slate-500">
             Visitas e cliques vêm do registro do site (a partir de quando ele entrou no ar). Cadastros e compras vêm dos clientes: só têm
             origem os que chegaram depois de 26/11/2026. Quem comprou antes aparece como "Sem registro".

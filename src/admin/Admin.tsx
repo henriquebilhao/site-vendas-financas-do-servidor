@@ -10,7 +10,7 @@ type Periodo = 'hoje' | '7d' | '30d';
 type Evento = { origem: string; tipo: 'visita' | 'whatsapp' | 'compra'; n: number; visitantes: number };
 type Contagem = { origem: string; n: number };
 type Conversao = { quando: string; tipo: 'cadastro' | 'compra'; nome: string; telefone: string; plano: string | null; origem: string | null; email?: string | null; situacao?: string | null; data_final_plano?: string | null; ultimo_acesso?: string | null; ultima_mensagem?: string | null; dias_teste?: number | null; criou_senha?: boolean | null };
-type Ultimo = { quando: string; tipo: 'visita' | 'whatsapp' | 'compra'; origem: string | null; referrer_host: string | null; pagina: string | null; fbclid: boolean; oferta: string | null };
+type Ultimo = { quando: string; tipo: 'visita' | 'whatsapp' | 'compra'; visitante?: string | null; origem: string | null; referrer_host: string | null; pagina: string | null; fbclid: boolean; oferta: string | null };
 type Resumo = { desde: string; eventos: Evento[]; ultimos?: Ultimo[]; cadastros: Contagem[]; compras: Contagem[]; conversoes: Conversao[] };
 
 const TOKEN = 'fs_admin_token';
@@ -50,6 +50,28 @@ function rotuloLink(origem: string | null | undefined): string {
 }
 
 const NOME_TIPO: Record<Ultimo['tipo'], string> = { visita: 'Visita', whatsapp: 'Clicou no WhatsApp', compra: 'Clicou em comprar' };
+
+/* Código da oferta (off= do link da Hotmart) -> nome do plano. Igual a src/landing/data.ts. */
+const OFERTAS: Record<string, string> = {
+  jgetfxt8: 'Mensal',
+  '7uwqfyck': 'Mensal com dependente',
+  yrgr5ya5: 'Trimestral',
+  llojfdtp: 'Trimestral com dependente',
+  hljd903u: 'Anual',
+};
+const nomeOferta = (o: string | null | undefined) => (o ? (OFERTAS[o] ?? o) : 'plano não identificado');
+
+/* A Hotmart não devolve quem clicou, então a ligação entre clique e compra é provável, não certa:
+   mesma origem e a compra veio até 3 horas depois do clique. */
+const JANELA_MS = 3 * 60 * 60 * 1000;
+const dentroDaJanela = (clique: string, compra: string) => {
+  const d = new Date(compra).getTime() - new Date(clique).getTime();
+  return d >= -60_000 && d <= JANELA_MS;
+};
+const compraDoClique = (u: Ultimo, conversoes: Conversao[]) =>
+  conversoes.find((c) => c.tipo === 'compra' && (c.origem ?? 'sem') === (u.origem ?? 'sem') && dentroDaJanela(u.quando, c.quando));
+const cliquesDaCompra = (c: Conversao, ultimos: Ultimo[]) =>
+  ultimos.filter((u) => u.tipo === 'compra' && (u.origem ?? 'sem') === (c.origem ?? 'sem') && dentroDaJanela(u.quando, c.quando));
 /* ---------- acesso ---------- */
 
 class ErroAcesso extends Error {
@@ -418,6 +440,16 @@ export default function Admin() {
                       </>
                     }
                   >
+                    {c.tipo === 'compra' && (
+                      <Campo nome="Foi até a Hotmart?">
+                        {(() => {
+                          const cl = cliquesDaCompra(c, resumo.ultimos ?? []);
+                          return cl.length
+                            ? `Sim, provavelmente: clicou em comprar o plano ${[...new Set(cl.map((x) => nomeOferta(x.oferta)))].join(', ')} e finalizou.`
+                            : 'Nenhum clique registrado com a mesma origem nas 3 horas antes (pode ser antes do rastreio ou por outro caminho).';
+                        })()}
+                      </Campo>
+                    )}
                     <Campo nome="Nome">{c.nome || 'Sem nome'}</Campo>
                     <Campo nome="Telefone">{c.telefone || '-'}</Campo>
                     <Campo nome="E-mail">{c.email || '-'}</Campo>
@@ -450,7 +482,19 @@ export default function Admin() {
                     resumo={
                       <>
                         <div>
-                          <div className="font-medium text-slate-100">{NOME_TIPO[u.tipo]}</div>
+                          <div className="font-medium text-slate-100">
+                            {NOME_TIPO[u.tipo]}
+                            {u.tipo === 'compra' ? ` · ${nomeOferta(u.oferta)}` : ''}
+                          </div>
+                          {u.tipo === 'compra' && (
+                            <span
+                              className={`mt-0.5 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                                compraDoClique(u, resumo.conversoes) ? 'bg-emerald-400 text-black' : 'bg-white/10 text-slate-300'
+                              }`}
+                            >
+                              {compraDoClique(u, resumo.conversoes) ? 'Finalizou a compra' : 'Não finalizou (até agora)'}
+                            </span>
+                          )}
                           <div className="text-xs text-slate-400">{fmtData(u.quando)}</div>
                         </div>
                         <div className="max-w-[260px] text-right text-xs font-medium text-slate-300">{rotuloOrigem(u.origem)}</div>
@@ -462,7 +506,27 @@ export default function Admin() {
                     <Campo nome="Página de entrada">{u.pagina || '/'}</Campo>
                     <Campo nome="Veio do site">{u.referrer_host || 'nenhum (abriu direto ou o app escondeu a origem)'}</Campo>
                     {u.fbclid && <Campo nome="Clique da Meta">Sim, veio de um clique do Instagram ou Facebook</Campo>}
-                    {u.oferta && <Campo nome="Oferta clicada">{u.oferta}</Campo>}
+                    {u.tipo === 'compra' && (
+                      <>
+                        <Campo nome="Plano que escolheu">{nomeOferta(u.oferta)}</Campo>
+                        <Campo nome="Finalizou a compra?">
+                          {(() => {
+                            const c = compraDoClique(u, resumo.conversoes);
+                            return c
+                              ? `Provavelmente sim: ${c.nome}, plano ${c.plano || '-'} (${fmtCompleta(c.quando)})`
+                              : 'Não até agora. A compra pode ainda sair, ou a pessoa desistiu no checkout.';
+                          })()}
+                        </Campo>
+                      </>
+                    )}
+                    {u.visitante && (
+                      <Campo nome="Outros passos desta pessoa">
+                        {(resumo.ultimos ?? [])
+                          .filter((x) => x.visitante === u.visitante && x !== u)
+                          .map((x) => `${NOME_TIPO[x.tipo]}${x.tipo === 'compra' ? ` (${nomeOferta(x.oferta)})` : ''} · ${fmtCompleta(x.quando)}`)
+                          .join(' | ') || 'nenhum outro registro neste período'}
+                      </Campo>
+                    )}
                     <BlocoOrigem origem={u.origem} info={{ rotulo: rotuloOrigem(u.origem), detalhe: rotuloLink(u.origem) }} />
                   </Expansivel>
                 ))}

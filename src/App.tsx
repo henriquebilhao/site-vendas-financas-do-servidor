@@ -2,6 +2,7 @@ import React from 'react';
 import { MotionConfig } from 'motion/react';
 import { Hero, Nav, StickyCta, TopBar, TrustMarquee } from './landing/Hero';
 import { ForWho, ShiftTimeline, Together } from './landing/Sections';
+import { DashboardFeatures } from './landing/Dashboard';
 import { Authority, ForWhom, VideoSection } from './landing/Story';
 import { Depoimentos } from './landing/Depoimentos';
 import { AnnualBenefits, AnnualExclusives, Pricing } from './landing/Pricing';
@@ -29,16 +30,21 @@ export default function App() {
           {/* 4. Resolução: funcionalidades */}
           <VideoSection />
 
-          {/* 6. Ferramentas e entregáveis + 7. Planos (cedo, para encurtar o caminho) */}
-          <AnnualExclusives />
-          <Pricing />
-          <AnnualBenefits />
+          {/* 5. O painel do app, só com descrições */}
+          <DashboardFeatures />
 
-          {/* 8. Para quem ainda está decidindo */}
+          {/* 6. Ferramentas e entregáveis */}
+          <AnnualExclusives />
+
+          {/* 7. Para quem ainda está decidindo */}
           <ForWhom />
           <ShiftTimeline />
           <Together />
           <Authority />
+
+          {/* 8. Planos */}
+          <Pricing />
+          <AnnualBenefits />
 
           {/* 9. Dúvidas */}
           <Faq />

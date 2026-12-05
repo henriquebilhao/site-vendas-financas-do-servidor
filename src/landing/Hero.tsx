@@ -62,6 +62,7 @@ export const TopBar: React.FC = () => {
 const NAV = [
   ['Depoimentos', '#depoimentos'],
   ['Como funciona', '#como-funciona'],
+  ['Painel', '#painel'],
   ['Ferramentas', '#ferramentas'],
   ['Planos', '#planos'],
   ['Quem somos', '#quem-somos'],

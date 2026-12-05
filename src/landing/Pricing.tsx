@@ -6,10 +6,12 @@ import {
   Calculator,
   Check,
   ClipboardCheck,
+  CreditCard,
   Headphones,
   Landmark,
   LayoutDashboard,
   MessagesSquare,
+  PlayCircle,
   ShieldCheck,
   Smartphone,
   Star,
@@ -78,38 +80,12 @@ const BaseCurta: React.FC = () => (
 );
 
 /* ---------- Ferramentas do app (seção antes dos planos) ---------- */
-const FERRAMENTAS = [
-  {
-    icon: Calculator,
-    t: 'Calculadora de distribuição da renda',
-    anual: false,
-    img: '/prints/calculadora.png',
-    alt: 'Tela da Calculadora no app: escolha do padrão de vida 50/30/20 ou 60/30/10 e gráfico de distribuição da renda',
-    d: 'Informe sua renda fixa e extra e veja quanto separar por mês, por semana e por dia para despesas obrigatórias, despesas variáveis e reservas.',
-    extra: 'Padrão Ideal 50/30/20, Aceitável 60/30/10 ou personalizado. Com um clique, os valores viram as metas do mês no app.',
-  },
-  {
-    icon: ClipboardCheck,
-    t: 'Diagnóstico financeiro completo',
-    anual: true,
-    img: '/prints/diagnostico.png',
-    alt: 'Tela do Diagnóstico no app: classificação Ideal, renda líquida, despesas fixas, variáveis e reservas em porcentagem da renda',
-    d: 'Em 4 etapas (Receitas, Despesas, Diagnóstico e Plano RSC), veja se você está no Ideal, Aceitável ou Crítico pelo quanto da renda já começa o mês comprometida.',
-    extra: 'Termômetro das despesas fixas e onde o dinheiro está pesando. Escolha Reduzir, Substituir ou Cortar, veja a economia em 12 meses e exporte em PDF.',
-  },
-  {
-    icon: Landmark,
-    t: 'Simuladores de crédito e amortização',
-    anual: true,
-    img: '/prints/simuladores.png',
-    alt: 'Tela dos Simuladores no app: valor da parcela, total a pagar, total de juros e comparação Price x SAC',
-    d: 'Simule consignado, empréstimo pessoal e financiamento e compare Price (parcelas fixas) e SAC (parcelas decrescentes) lado a lado.',
-    extra: 'Teste amortizações extras e veja quanto de juros deixa de pagar e quantas parcelas a menos, com tabela mês a mês, gráfico e PDF.',
-  },
-];
-
-/* O que vem junto com o assistente */
 const ENTREGAVEIS = [
+  { icon: Calculator, t: 'Calculadora de distribuição da renda', d: 'Veja quanto separar por mês, semana e dia para despesas obrigatórias, variáveis e reservas.' },
+  { icon: ClipboardCheck, t: 'Diagnóstico financeiro completo', d: 'Descubra se sua renda está no Ideal, Aceitável ou Crítico e saia com um plano do que reduzir ou cortar.' },
+  { icon: Landmark, t: 'Simuladores de crédito e amortização', d: 'Compare consignado, empréstimo e financiamento e veja quanto de juros economiza amortizando.' },
+  { icon: CreditCard, t: 'Controle do cartão de crédito', d: 'Acompanhe compras e parcelas no mês da fatura e receba o lembrete do vencimento.' },
+  { icon: PlayCircle, t: 'Tutoriais na plataforma', d: 'Vídeos dentro do app que mostram como usar cada parte do sistema.' },
   { icon: Smartphone, t: 'Assistente financeiro no WhatsApp', d: 'Registros ilimitados por texto, áudio, foto da nota fiscal e PDF, 24 horas por dia.' },
   { icon: LayoutDashboard, t: 'App do painel financeiro', d: 'Saldo, receitas, despesas, categorias e fluxo de caixa de 12 meses, no computador e no celular.' },
   { icon: BarChart3, t: 'Relatórios e resumo semanal', d: 'Relatórios de entradas, saídas e categorias no painel, e o resumo das suas metas toda semana no WhatsApp.' },
@@ -129,42 +105,13 @@ export const AnnualExclusives: React.FC = () => (
         title="Muito mais do que um assistente: todas as ferramentas para organizar e planejar seu dinheiro."
         sub="Ao assinar, você leva o assistente no WhatsApp, o painel completo e as ferramentas abaixo. O Diagnóstico e os Simuladores são exclusivos do Plano Anual."
       />
-      <div className="grid gap-4 md:grid-cols-3 lg:gap-5">
-        {FERRAMENTAS.map((r, i) => (
-          <Reveal key={r.t} delay={i * 0.1}>
-            <div className="card-light flex h-full flex-col p-5 sm:p-6">
-              {/* print real da ferramenta (conta com dados de exemplo) */}
-              <div className="relative -mx-1 -mt-1 mb-5 hidden h-64 overflow-hidden rounded-2xl bg-navy-950 ring-1 ring-slate-200 md:block">
-                <img
-                  src={r.img}
-                  alt={r.alt}
-                  width={364}
-                  height={600}
-                  loading="lazy"
-                  decoding="async"
-                  className="mx-auto block h-full w-full max-w-[364px] object-cover object-top"
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-navy-950 to-transparent" />
-              </div>
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy-900 text-amber-400">
-                <r.icon className="h-6 w-6" />
-              </div>
-              <h3 className="font-display mt-4 text-lg font-bold leading-snug text-navy-900 sm:text-xl">{r.t}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{r.d}</p>
-              <p className="mt-2 hidden text-[15px] leading-relaxed text-slate-600 md:block">{r.extra}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-
-      {/* o resto do que vem junto (antes ficava na dobra "Muito mais do que um assistente") */}
-      {/* 6 colunas no PC (cada card ocupa 2) para a última fileira, com 2 cards, ficar centralizada */}
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6 lg:gap-5">
+      {/* 6 colunas no PC (cada card ocupa 2); o card que sobra na última fileira fica centralizado */}
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6 lg:gap-5">
         {ENTREGAVEIS.map(({ icon: I, t, d }, k) => (
           <Reveal
             key={t}
             delay={(k % 3) * 0.06}
-            className={`lg:col-span-2 ${k === ENTREGAVEIS.length - 2 && ENTREGAVEIS.length % 3 === 2 ? 'lg:col-start-2' : ''}`}
+            className={`lg:col-span-2 ${k === ENTREGAVEIS.length - 1 ? 'col-span-2 lg:col-start-3' : ''}`}
           >
             <motion.div whileHover={{ y: -4 }} className="card-light relative flex h-full flex-col gap-2 p-3 sm:flex-row sm:gap-4 sm:p-5">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-300 to-amber-500 text-navy-900 shadow-md shadow-amber-500/20 sm:h-12 sm:w-12 sm:rounded-2xl">

@@ -156,8 +156,6 @@ export const AnnualBenefits: React.FC = () => {
   const max = linhas[0].v;
   const economia = max - PRECOS.anual;
   const pct = Math.round((economia / max) * 100);
-  const economiaTitular = PRECOS.mensalSem * 12 - PRECOS.anual;
-  const pctTitular = Math.round((economiaTitular / (PRECOS.mensalSem * 12)) * 100);
 
   return (
     <section id="anual" className="relative overflow-hidden bg-navy-800 py-12 sm:py-16">
@@ -206,10 +204,13 @@ export const AnnualBenefits: React.FC = () => {
                 </li>
               </ul>
 
-              <p className="mt-5 rounded-2xl bg-emerald-500/15 px-4 py-3 text-[15px] font-semibold leading-snug text-emerald-300">
-                {OFERTA_ATIVA && 'Sem contar o cupom: '}R$ {brl(economiaTitular)} a menos ({pctTitular}%) que o Mensal só do titular e R$ {brl(economia)} a
-                menos ({pct}%) que o Mensal com dependente.
-              </p>
+              <div className="mt-5 rounded-2xl bg-emerald-500/15 px-4 py-3.5 text-emerald-300">
+                <p className="text-[13px] font-semibold uppercase tracking-wide">A grande diferença{OFERTA_ATIVA && ' (sem contar o cupom)'}</p>
+                <p className="font-display mt-1 text-[1.75rem] font-bold leading-tight text-white">R$ {brl(economia)} a menos</p>
+                <p className="mt-1 text-[14.5px] font-semibold leading-snug">
+                  O Anual sai por R$ {brl(PRECOS.anual)}. O Mensal com dependente, a R$ {brl(PRECOS.mensalCom)} por mês, dá R$ {brl(max)} em 12 meses. No Anual, você paga {pct}% menos.
+                </p>
+              </div>
 
               <a href={LINKS.anual} target="_blank" rel="noopener noreferrer" className="btn-gold mt-5 w-full rounded-xl py-3.5 text-[15px]">
                 Assinar plano anual <ArrowRight className="h-4 w-4" />
@@ -256,9 +257,9 @@ export const Pricing: React.FC = () => {
 
   const mensal = dep ? PRECOS.mensalCom : PRECOS.mensalSem;
   const tri = dep ? PRECOS.trimestralCom : PRECOS.trimestralSem;
-  // compara com o mensal da opção escolhida no seletor (sempre com os preços sem cupom)
-  const anualEconomia = mensal * 12 - PRECOS.anual;
-  const anualPct = Math.round((anualEconomia / (mensal * 12)) * 100);
+  // o Anual já inclui dependente: a comparação é sempre com o Mensal com dependente (preços sem cupom)
+  const anualEconomia = PRECOS.mensalCom * 12 - PRECOS.anual;
+  const anualPct = Math.round((anualEconomia / (PRECOS.mensalCom * 12)) * 100);
   const mensalCupom = dep ? PRECOS_COM_CUPOM.mensalCom : PRECOS_COM_CUPOM.mensalSem;
   const triCupom = dep ? PRECOS_COM_CUPOM.trimestralCom : PRECOS_COM_CUPOM.trimestralSem;
 
@@ -333,10 +334,9 @@ export const Pricing: React.FC = () => {
                   à vista ou 12x de R$ {brl(OFERTA_ATIVA ? ANUAL_12X.comCupom : ANUAL_12X.normal)}*
                 </p>
                 <p className="text-[11px] text-slate-400">*parcelado no cartão, com acréscimo</p>
-                <p className="mt-2 text-[13px] font-semibold leading-snug text-emerald-400">
-                  {OFERTA_ATIVA ? 'Mesmo sem o cupom, são' : 'São'} R$ {brl(anualEconomia)} a menos ({anualPct}%) que 12 meses do Mensal{' '}
-                  {dep ? 'com dependente' : 'só do titular'}
-                  {dep ? '.' : ', e o dependente já vem incluso.'}
+                <p className="mt-2.5 rounded-xl bg-emerald-500/15 px-3 py-2 text-[13px] font-semibold leading-snug text-emerald-300">
+                  <b className="block text-[17px]">R$ {brl(anualEconomia)} de diferença</b>
+                  {OFERTA_ATIVA ? 'mesmo sem o cupom, ' : ''}em 12 meses, comparado ao Mensal com dependente de R$ {brl(PRECOS.mensalCom)} por mês
                 </p>
               </div>
               <ul className="my-3.5 flex-1 space-y-1.5 border-t border-white/10 pt-4">

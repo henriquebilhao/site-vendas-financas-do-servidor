@@ -2,10 +2,8 @@ import React from 'react';
 import { MotionConfig } from 'motion/react';
 import { Hero, Nav, StickyCta, TopBar, TrustMarquee } from './landing/Hero';
 import { ForWho, ShiftTimeline, Together } from './landing/Sections';
-import { DashboardFeatures } from './landing/Dashboard';
 import { Authority, ForWhom, VideoSection } from './landing/Story';
 import { Depoimentos } from './landing/Depoimentos';
-import { LiveDemo } from './landing/LiveDemo';
 import { AnnualBenefits, AnnualExclusives, Pricing } from './landing/Pricing';
 import { Faq, Footer } from './landing/Closing';
 
@@ -30,11 +28,6 @@ export default function App() {
 
           {/* 4. Resolução: funcionalidades */}
           <VideoSection />
-
-          {/* 5. Demonstração */}
-          <LiveDemo />
-          {/* o simulador do painel abre por botão dentro desta dobra */}
-          <DashboardFeatures />
 
           {/* 6. Ferramentas e entregáveis + 7. Planos (cedo, para encurtar o caminho) */}
           <AnnualExclusives />

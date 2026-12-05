@@ -1,7 +1,7 @@
 import React from 'react';
 import { MotionConfig } from 'motion/react';
 import { Hero, Nav, StickyCta, TopBar, TrustMarquee } from './landing/Hero';
-import { ForWho, ShiftTimeline, Together } from './landing/Sections';
+import { ForWho, ShiftTimeline } from './landing/Sections';
 import { DashboardFeatures } from './landing/Dashboard';
 import { Authority, ForWhom, VideoSection } from './landing/Story';
 import { Depoimentos } from './landing/Depoimentos';
@@ -29,6 +29,7 @@ export default function App() {
 
           {/* 4. Resolução: funcionalidades */}
           <VideoSection />
+          <ShiftTimeline />
 
           {/* 5. O painel do app, só com descrições */}
           <DashboardFeatures />
@@ -38,8 +39,6 @@ export default function App() {
 
           {/* 7. Para quem ainda está decidindo */}
           <ForWhom />
-          <ShiftTimeline />
-          <Together />
           <Authority />
 
           {/* 8. Planos */}

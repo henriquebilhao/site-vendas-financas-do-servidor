@@ -39,7 +39,6 @@ export default function App() {
 
           {/* 7. Para quem ainda está decidindo */}
           <ForWhom />
-          <Authority />
 
           {/* 8. Planos */}
           <Pricing />
@@ -47,6 +46,9 @@ export default function App() {
 
           {/* 9. Dúvidas */}
           <Faq />
+
+          {/* 10. Quem criou */}
+          <Authority />
         </main>
         <Footer />
         <StickyCta />

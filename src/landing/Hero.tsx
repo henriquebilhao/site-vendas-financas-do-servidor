@@ -65,8 +65,8 @@ const NAV = [
   ['Painel', '#painel'],
   ['Ferramentas', '#ferramentas'],
   ['Planos', '#planos'],
-  ['Quem somos', '#quem-somos'],
   ['Dúvidas', '#faq'],
+  ['Quem somos', '#quem-somos'],
 ];
 
 export const Nav: React.FC = () => {

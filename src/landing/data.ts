@@ -41,7 +41,7 @@ export const PRECOS = {
   mensalCom: 30.9,
   trimestralSem: 55.9,
   trimestralCom: 65.9,
-  anual: 219.9,
+  anual: 197.9, // conferido no checkout em 05/12/2026
 };
 
 /* Valores com o cupom, copiados do checkout da Hotmart em 27/11/2026.
@@ -55,7 +55,8 @@ export const PRECOS_COM_CUPOM: typeof PRECOS = {
 };
 
 /* Parcelamento do anual no cartão (12x, com acréscimo da Hotmart) */
-export const ANUAL_12X = { normal: 22.74, comCupom: 17.06 };
+// os valores "com cupom" do anual são do preço antigo (219,90): confira antes de reativar um cupom
+export const ANUAL_12X = { normal: 20.47, comCupom: 17.06 };
 
 export const brl = (v: number) =>
   v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });

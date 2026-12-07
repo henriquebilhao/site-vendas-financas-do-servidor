@@ -87,7 +87,7 @@ export const Nav: React.FC = () => {
           <a href={LINKS.areaCliente} target="_blank" rel="noopener noreferrer" className="text-[14px] text-slate-300 hover:text-white">
             Já sou cliente
           </a>
-          <a href="#planos" className="btn-gold rounded-full px-5 py-2 text-[14px]">
+          <a href="#planos" data-proxima className="btn-gold rounded-full px-5 py-2 text-[14px]">
             Começar agora <ArrowRight className="h-4 w-4" />
           </a>
         </div>
@@ -107,7 +107,7 @@ export const Nav: React.FC = () => {
           <a href={LINKS.areaCliente} target="_blank" rel="noopener noreferrer" className="block rounded-lg px-2 py-2.5 text-[15px] text-slate-400">
             Já sou cliente
           </a>
-          <a href="#planos" onClick={() => setOpen(false)} className="btn-gold mt-2 w-full rounded-xl py-3 text-[15px]">
+          <a href="#planos" data-proxima onClick={() => setOpen(false)} className="btn-gold mt-2 w-full rounded-xl py-3 text-[15px]">
             Começar agora
           </a>
         </div>
@@ -141,7 +141,7 @@ export const StickyCta: React.FC = () => {
       }`}
       aria-hidden={!show}
     >
-      <a href="#planos" tabIndex={show ? 0 : -1} className="btn-gold mx-auto w-full max-w-md rounded-xl py-3.5 text-[15px]">
+      <a href="#planos" data-proxima tabIndex={show ? 0 : -1} className="btn-gold mx-auto w-full max-w-md rounded-xl py-3.5 text-[15px]">
         Quero meu assistente <ArrowRight className="h-4 w-4" />
       </a>
     </div>
@@ -246,14 +246,8 @@ export const Hero: React.FC = () => (
         <div
           className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:justify-start"
         >
-          <a href="#planos" className="btn-gold rounded-full px-7 py-4 text-[16px]">
+          <a href="#planos" data-proxima className="btn-gold rounded-full px-7 py-4 text-[16px]">
             Quero meu assistente <ArrowRight className="h-5 w-5" />
-          </a>
-          <a
-            href={LINKS.testeGratis}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-4 text-[16px] font-semibold text-white transition hover:border-white/30 hover:bg-white/5"
-          >
-            Testar 7 dias grátis
           </a>
         </div>
 

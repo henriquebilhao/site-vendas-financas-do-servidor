@@ -93,7 +93,7 @@ export const DashboardFeatures: React.FC = () => (
               </li>
             ))}
           </ul>
-          <a href="#planos" className="btn-gold mt-8 rounded-full px-6 py-3.5 text-[15px]">
+          <a href="#planos" data-proxima className="btn-gold mt-8 rounded-full px-6 py-3.5 text-[15px]">
             Quero esse painel <ArrowRight className="h-4 w-4" />
           </a>
         </Reveal>

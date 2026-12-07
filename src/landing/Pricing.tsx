@@ -127,7 +127,7 @@ export const AnnualExclusives: React.FC = () => (
       </div>
 
       <Reveal className="mt-8 text-center">
-        <a href="#planos" className="btn-gold rounded-full px-7 py-4 text-[16px]">
+        <a href="#planos" data-proxima className="btn-gold rounded-full px-7 py-4 text-[16px]">
           Quero receber tudo isso <ArrowRight className="h-5 w-5" />
         </a>
       </Reveal>
@@ -307,9 +307,10 @@ export const Pricing: React.FC = () => {
           </div>
         </Reveal>
 
-        <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {/* Anual — primeiro no celular e no tablet; por último no computador (4 colunas) */}
-          <Reveal className="xl:order-last" delay={0.15}>
+        {/* ordem: Anual, Mensal, Trimestral; o teste grátis fica embaixo, numa faixa só */}
+        <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {/* Anual */}
+          <Reveal>
             <div className="relative flex h-full flex-col rounded-3xl border-2 border-amber-400 bg-gradient-to-b from-navy-700 to-navy-900 p-5 shadow-2xl sm:p-6 shadow-navy-900/30">
               <span className="absolute -top-3.5 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full bg-amber-400 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wide text-slate-950">
                 <Star className="h-3 w-3 fill-slate-950" /> Mais escolhido
@@ -355,25 +356,6 @@ export const Pricing: React.FC = () => {
               </ul>
               <a href={LINKS.anual} target="_blank" rel="noopener noreferrer" className="btn-gold w-full rounded-xl py-3.5 text-[15px]">
                 Assinar plano anual <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
-          </Reveal>
-
-          {/* Grátis */}
-          <Reveal>
-            <div className="card-light flex h-full flex-col p-5 sm:p-6">
-              <h3 className="font-display text-xl font-bold text-navy-900">Teste grátis</h3>
-              <p className="mt-1 text-[13px] text-slate-600">Use o assistente por 7 dias</p>
-              <div className="mt-4">
-                <p className="text-[13px] text-transparent">.</p>
-                <p className="font-display text-[2.35rem] leading-none font-bold text-navy-900"><span className="text-2xl">R$</span> 0</p>
-                <p className="mt-1 text-[14px] text-emerald-600">sem cartão de crédito</p>
-              </div>
-              <ul className="my-3.5 flex-1 space-y-1.5 border-t border-slate-200 pt-4">
-                <BaseCurta />
-              </ul>
-              <a href={LINKS.testeGratis} className="btn-ghost-light w-full rounded-xl py-3.5 text-[15px]">
-                Criar minha conta grátis
               </a>
             </div>
           </Reveal>
@@ -434,6 +416,22 @@ export const Pricing: React.FC = () => {
             </div>
           </Reveal>
         </div>
+
+        {/* Teste grátis: único lugar do site com esse botão (leva ao cadastro do painel) */}
+        <Reveal className="mt-5">
+          <div className="card-light flex flex-col items-center gap-4 p-5 text-center sm:p-6 md:flex-row md:justify-between md:text-left">
+            <div>
+              <h3 className="font-display text-xl font-bold text-navy-900">Teste grátis por 7 dias</h3>
+              <p className="mt-1 text-[14px] text-slate-600">
+                <b className="text-navy-900">R$ 0</b> · <span className="text-emerald-600">sem cartão de crédito</span> · crie sua conta e
+                fale com o assistente pelo botão do WhatsApp dentro do painel
+              </p>
+            </div>
+            <a href={LINKS.testeGratis} className="btn-ghost-light w-full shrink-0 rounded-xl px-6 py-3.5 text-[15px] md:w-auto">
+              Testar 7 dias grátis
+            </a>
+          </div>
+        </Reveal>
 
         <Reveal className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-5 rounded-3xl border border-slate-200 bg-white shadow-sm p-6 text-center sm:flex-row sm:p-8 sm:text-left">
           <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-navy-900 text-amber-400">

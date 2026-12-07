@@ -178,7 +178,7 @@ export const ForWhom: React.FC = () => (
         </Reveal>
       </div>
       <Reveal className="mt-10 text-center">
-        <a href="#planos" className="btn-gold rounded-full px-7 py-4 text-[16px]">
+        <a href="#planos" data-proxima className="btn-gold rounded-full px-7 py-4 text-[16px]">
           Quero meu assistente <ArrowRight className="h-5 w-5" />
         </a>
       </Reveal>
@@ -274,7 +274,7 @@ export const Authority: React.FC = () => (
         <ShieldCheck className="h-4 w-4 text-amber-400" /> Nossos compromissos com você
       </p>
       <div className="mt-8 text-center">
-        <a href="#planos" className="btn-gold rounded-full px-7 py-4 text-[16px]">
+        <a href="#planos" data-proxima className="btn-gold rounded-full px-7 py-4 text-[16px]">
           Quero meu assistente <ArrowRight className="h-5 w-5" />
         </a>
       </div>

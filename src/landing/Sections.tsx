@@ -191,7 +191,7 @@ export const ShiftTimeline: React.FC = () => {
         </div>
 
         <Reveal className="mt-12 text-center">
-          <a href="#planos" className="btn-gold rounded-full px-7 py-4 text-[16px]">
+          <a href="#planos" data-proxima className="btn-gold rounded-full px-7 py-4 text-[16px]">
             Quero meu assistente <ArrowRight className="h-5 w-5" />
           </a>
         </Reveal>
@@ -221,7 +221,7 @@ export const Together: React.FC = () => (
             </li>
           ))}
         </ul>
-        <a href="#planos" className="btn-gold mt-7 rounded-full px-7 py-4 text-[16px]">
+        <a href="#planos" data-proxima className="btn-gold mt-7 rounded-full px-7 py-4 text-[16px]">
           Quero meu assistente <ArrowRight className="h-5 w-5" />
         </a>
       </Reveal>

@@ -307,10 +307,11 @@ export const Pricing: React.FC = () => {
           </div>
         </Reveal>
 
-        {/* ordem: Anual, Mensal, Trimestral; o teste grátis fica embaixo, numa faixa só */}
-        <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {/* Anual */}
-          <Reveal>
+        {/* celular e tablet: Anual, Mensal, Trimestral e o teste grátis embaixo, numa faixa.
+            computador (4 colunas): Teste grátis, Mensal, Trimestral, Anual (como era antes) */}
+        <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {/* Anual: primeiro no celular e no tablet; por último no computador */}
+          <Reveal className="xl:order-last" delay={0.15}>
             <div className="relative flex h-full flex-col rounded-3xl border-2 border-amber-400 bg-gradient-to-b from-navy-700 to-navy-900 p-5 shadow-2xl sm:p-6 shadow-navy-900/30">
               <span className="absolute -top-3.5 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full bg-amber-400 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wide text-slate-950">
                 <Star className="h-3 w-3 fill-slate-950" /> Mais escolhido
@@ -356,6 +357,25 @@ export const Pricing: React.FC = () => {
               </ul>
               <a href={LINKS.anual} target="_blank" rel="noopener noreferrer" className="btn-gold w-full rounded-xl py-3.5 text-[15px]">
                 Assinar plano anual <ArrowRight className="h-4 w-4" />
+              </a>
+            </div>
+          </Reveal>
+
+          {/* Grátis: cartão só no computador (no celular fica a faixa embaixo dos planos) */}
+          <Reveal className="hidden xl:block">
+            <div className="card-light flex h-full flex-col p-5 sm:p-6">
+              <h3 className="font-display text-xl font-bold text-navy-900">Teste grátis</h3>
+              <p className="mt-1 text-[13px] text-slate-600">Use o assistente por 7 dias</p>
+              <div className="mt-4">
+                <p className="text-[13px] text-transparent">.</p>
+                <p className="font-display text-[2.35rem] leading-none font-bold text-navy-900"><span className="text-2xl">R$</span> 0</p>
+                <p className="mt-1 text-[14px] text-emerald-600">sem cartão de crédito</p>
+              </div>
+              <ul className="my-3.5 flex-1 space-y-1.5 border-t border-slate-200 pt-4">
+                <BaseCurta />
+              </ul>
+              <a href={LINKS.testeGratis} className="btn-ghost-light w-full rounded-xl py-3.5 text-[15px]">
+                Testar 7 dias grátis
               </a>
             </div>
           </Reveal>
@@ -417,8 +437,8 @@ export const Pricing: React.FC = () => {
           </Reveal>
         </div>
 
-        {/* Teste grátis: único lugar do site com esse botão (leva ao cadastro do painel) */}
-        <Reveal className="mt-5">
+        {/* Teste grátis no celular e no tablet (no computador é o 1º cartão). Leva ao cadastro do painel */}
+        <Reveal className="mt-5 xl:hidden">
           <div className="card-light flex flex-col items-center gap-4 p-5 text-center sm:p-6 md:flex-row md:justify-between md:text-left">
             <div>
               <h3 className="font-display text-xl font-bold text-navy-900">Teste grátis por 7 dias</h3>

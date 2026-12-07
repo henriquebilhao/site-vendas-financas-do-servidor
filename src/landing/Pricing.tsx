@@ -372,8 +372,8 @@ export const Pricing: React.FC = () => {
               <ul className="my-3.5 flex-1 space-y-1.5 border-t border-slate-200 pt-4">
                 <BaseCurta />
               </ul>
-              <a href={LINKS.testeGratis} target="_blank" rel="noopener noreferrer" className="btn-ghost-light w-full rounded-xl py-3.5 text-[15px]">
-                Começar pelo WhatsApp
+              <a href={LINKS.testeGratis} className="btn-ghost-light w-full rounded-xl py-3.5 text-[15px]">
+                Criar minha conta grátis
               </a>
             </div>
           </Reveal>

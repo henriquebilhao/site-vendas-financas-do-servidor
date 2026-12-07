@@ -49,7 +49,7 @@ function rotuloLink(origem: string | null | undefined): string {
   return partes.join(' · ');
 }
 
-const NOME_TIPO: Record<Ultimo['tipo'], string> = { visita: 'Visita', whatsapp: 'Clicou no WhatsApp', compra: 'Clicou em comprar' };
+const NOME_TIPO: Record<Ultimo['tipo'], string> = { visita: 'Visita', whatsapp: 'Clicou no teste grátis', compra: 'Clicou em comprar' };
 
 /* Código da oferta (off= do link da Hotmart) -> nome do plano. Igual a src/landing/data.ts. */
 const OFERTAS: Record<string, string> = {
@@ -203,7 +203,7 @@ function Tabela({ titulo, linhas, vazio }: { titulo: string; linhas: Linha[]; va
               <tr>
                 <th className="px-4 py-2 font-medium">Caminho</th>
                 <th className="px-2 py-2 text-right font-medium">Visitas</th>
-                <th className="px-2 py-2 text-right font-medium">WhatsApp</th>
+                <th className="px-2 py-2 text-right font-medium">Teste grátis</th>
                 <th className="px-2 py-2 text-right font-medium">Clique compra</th>
                 <th className="px-2 py-2 text-right font-medium">Cadastros</th>
                 <th className="px-4 py-2 text-right font-medium">Compras</th>
@@ -383,7 +383,7 @@ export default function Admin() {
         <div className={`mt-5 space-y-5 ${carregando ? 'opacity-60' : ''}`}>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             <Cartao titulo="Visitas" valor={total.visitas} dica={`${total.visitantes} pessoas diferentes`} />
-            <Cartao titulo="Cliques no WhatsApp" valor={total.whatsapp} dica="botão de teste grátis" />
+            <Cartao titulo="Cliques no teste grátis" valor={total.whatsapp} dica="até 07/12/2026 abria o WhatsApp; agora abre o cadastro" />
             <Cartao titulo="Cliques na compra" valor={total.compraClique} dica="botões da Hotmart" />
             <Cartao titulo="Cadastros" valor={total.cadastros} dica="teste grátis e compras" />
             <Cartao titulo="Compras" valor={total.compras} dica="planos pagos" />

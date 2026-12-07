@@ -1,4 +1,4 @@
-import { comOrigemHotmart, comOrigemPainel, comOrigemWhatsApp } from './origem';
+import { comOrigemHotmart, comOrigemPainel } from './origem';
 
 /* Fim da condição de lançamento (horário de Brasília).
    O cronômetro do topo conta até aqui e some sozinho quando a data passa. */
@@ -23,9 +23,10 @@ export const LINKS = {
   trimestralSem: checkout('yrgr5ya5'),
   trimestralCom: checkout('llojfdtp'),
   anual: checkout('hljd903u'),
-  testeGratis: comOrigemWhatsApp(
-    'https://wa.me/5554994197878?text=Ol%C3%A1%21+Gostaria+de+iniciar+meu+teste+gr%C3%A1tis+de+7+dias+no+Finan%C3%A7as+do+Servidor.',
-  ),
+  /* Teste grátis: a pessoa cria a conta no painel (7 dias) e, depois de confirmar o e-mail,
+     fala com a IA pelo botão do WhatsApp que fica dentro do painel.
+     Antes ia direto para o WhatsApp e não dava para saber o que ela fez depois. */
+  testeGratis: comOrigemPainel('https://membros.appfinancasdoservidor.digital/cadastro'),
   instagram: 'https://www.instagram.com/appfinancasdoservidor/',
   suporteWhatsapp: 'https://wa.me/5554991412399',
   whatsappAgente: 'https://wa.me/5554994197878',

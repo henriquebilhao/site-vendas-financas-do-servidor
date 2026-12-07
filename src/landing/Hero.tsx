@@ -251,8 +251,6 @@ export const Hero: React.FC = () => (
           </a>
           <a
             href={LINKS.testeGratis}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-4 text-[16px] font-semibold text-white transition hover:border-white/30 hover:bg-white/5"
           >
             Testar 7 dias grátis

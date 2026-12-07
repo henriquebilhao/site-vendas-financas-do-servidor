@@ -383,7 +383,7 @@ export default function Admin() {
         <div className={`mt-5 space-y-5 ${carregando ? 'opacity-60' : ''}`}>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             <Cartao titulo="Visitas" valor={total.visitas} dica={`${total.visitantes} pessoas diferentes`} />
-            <Cartao titulo="Cliques no teste grátis" valor={total.whatsapp} dica="até 07/12/2026 abria o WhatsApp; agora abre o cadastro" />
+            <Cartao titulo="Cliques no teste grátis" valor={total.whatsapp} dica="botão de teste grátis (abre o WhatsApp do assistente)" />
             <Cartao titulo="Cliques na compra" valor={total.compraClique} dica="botões da Hotmart" />
             <Cartao titulo="Cadastros" valor={total.cadastros} dica="teste grátis e compras" />
             <Cartao titulo="Compras" valor={total.compras} dica="planos pagos" />

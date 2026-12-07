@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Lock, Menu, ShieldCheck, X } from 'lucide-react';
+import { ArrowRight, Lock, Menu, MessageCircle, ShieldCheck, X } from 'lucide-react';
 import { LogoFS } from '../components/LogoFS';
 import { CUPOM, LANCAMENTO_FIM, LINKS } from './data';
 import { AudioBubble, Bubble, DateChip, EncryptionNotice, PdfBubble, PhoneFrame, PhotoBubble, TypingBubble } from './ui';
@@ -249,12 +249,31 @@ export const Hero: React.FC = () => (
           <a href="#planos" data-proxima className="btn-gold rounded-full px-7 py-4 text-[16px]">
             Quero meu assistente <ArrowRight className="h-5 w-5" />
           </a>
+          <a
+            href={LINKS.testeGratisTopo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-4 text-[16px] font-semibold text-white transition hover:border-white/30 hover:bg-white/5"
+          >
+            <MessageCircle className="h-5 w-5 text-emerald-400" /> Testar 7 dias grátis
+          </a>
+        </div>
+
+        {/* o que acontece depois do clique no teste grátis (sem isso a pessoa não sabe o próximo passo) */}
+        <div className="mx-auto mt-5 max-w-xl rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left text-[14px] leading-snug text-slate-300 lg:mx-0">
+          <p className="mb-2 font-semibold text-white">O que acontece quando você clica em “Testar 7 dias grátis”:</p>
+          <ol className="space-y-1.5">
+            <li><b className="text-amber-300">1.</b> Abre o WhatsApp do assistente com a mensagem pronta. É só enviar.</li>
+            {/* enquanto o robô ainda pede o cadastro antes do 1º gasto (etapa 2 do briefing muda isso) */}
+            <li><b className="text-amber-300">2.</b> O assistente te responde com o link para criar sua conta: 7 dias grátis, sem cartão de crédito.</li>
+            <li><b className="text-amber-300">3.</b> Pronto: é só mandar seus gastos no WhatsApp e acompanhar tudo no painel.</li>
+          </ol>
         </div>
 
         <div
           className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] text-slate-400 lg:justify-start"
         >
-          <span className="flex items-center gap-1.5"><Lock className="h-4 w-4 text-amber-400" /> Sem senha de banco ou Gov.br</span>          <span className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-amber-400" /> 7 dias de garantia</span>
+          <span className="flex items-center gap-1.5"><Lock className="h-4 w-4 text-amber-400" /> Sem senha de banco ou Gov.br</span>          <span className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-amber-400" /> Planos pagos com garantia de reembolso</span>
         </div>
       </div>
 

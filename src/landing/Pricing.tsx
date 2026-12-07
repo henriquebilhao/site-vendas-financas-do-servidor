@@ -335,6 +335,9 @@ export const Pricing: React.FC = () => {
                 <p className="mt-1 text-[14px] text-slate-200">
                   à vista ou 12x de R$ {brl(OFERTA_ATIVA ? ANUAL_12X.comCupom : ANUAL_12X.normal)}*
                 </p>
+                <p className="text-[12px] text-slate-300">
+                  total parcelado: R$ {brl(12 * (OFERTA_ATIVA ? ANUAL_12X.comCupom : ANUAL_12X.normal))}
+                </p>
                 <p className="text-[11px] text-slate-400">*parcelado no cartão, com acréscimo</p>
                 <p className="mt-2.5 rounded-xl bg-emerald-500/15 px-3 py-2 text-[13px] font-semibold leading-snug text-emerald-300">
                   <b className="block text-[17px]">R$ {brl(anualEconomia)} de diferença</b>
@@ -374,9 +377,10 @@ export const Pricing: React.FC = () => {
               <ul className="my-3.5 flex-1 space-y-1.5 border-t border-slate-200 pt-4">
                 <BaseCurta />
               </ul>
-              <a href={LINKS.testeGratis} className="btn-ghost-light w-full rounded-xl py-3.5 text-[15px]">
+              <a href={LINKS.testeGratisPlanos} target="_blank" rel="noopener noreferrer" className="btn-ghost-light w-full rounded-xl py-3.5 text-[15px]">
                 Testar 7 dias grátis
               </a>
+              <p className="mt-2 text-center text-[12px] leading-snug text-slate-500">Abre o WhatsApp do assistente. Depois você cria sua conta.</p>
             </div>
           </Reveal>
 
@@ -397,6 +401,7 @@ export const Pricing: React.FC = () => {
                 <p className="mt-1 text-[14px] text-slate-600">
                   {OFERTA_ATIVA ? `no 1º pagamento · preço normal R$ ${brl(mensal)} por mês` : 'por mês'} · cancele quando quiser
                 </p>
+                {!dep && <p className="text-[12px] text-slate-500">Com dependente: R$ {brl(PRECOS.mensalCom)} por mês</p>}
               </div>
               <ul className="my-3.5 flex-1 space-y-1.5 border-t border-slate-200 pt-4">
                 <BaseCurta />
@@ -425,6 +430,7 @@ export const Pricing: React.FC = () => {
                 <p className="mt-1 text-[14px] text-slate-600">
                   {OFERTA_ATIVA ? `à vista no 1º pagamento · preço normal R$ ${brl(tri)} a cada 3 meses` : 'a cada 3 meses'}
                 </p>
+                {!dep && <p className="text-[12px] text-slate-500">Com dependente: R$ {brl(PRECOS.trimestralCom)} a cada 3 meses</p>}
               </div>
               <ul className="my-3.5 flex-1 space-y-1.5 border-t border-slate-200 pt-4">
                 <BaseCurta />
@@ -437,17 +443,17 @@ export const Pricing: React.FC = () => {
           </Reveal>
         </div>
 
-        {/* Teste grátis no celular e no tablet (no computador é o 1º cartão). Leva ao cadastro do painel */}
+        {/* Teste grátis no celular e no tablet (no computador é o 1º cartão). Abre o WhatsApp do assistente */}
         <Reveal className="mt-5 xl:hidden">
           <div className="card-light flex flex-col items-center gap-4 p-5 text-center sm:p-6 md:flex-row md:justify-between md:text-left">
             <div>
               <h3 className="font-display text-xl font-bold text-navy-900">Teste grátis por 7 dias</h3>
               <p className="mt-1 text-[14px] text-slate-600">
-                <b className="text-navy-900">R$ 0</b> · <span className="text-emerald-600">sem cartão de crédito</span> · crie sua conta e
-                fale com o assistente pelo botão do WhatsApp dentro do painel
+                <b className="text-navy-900">R$ 0</b> · <span className="text-emerald-600">sem cartão de crédito</span> · abre o WhatsApp do
+                assistente com a mensagem pronta; depois você cria sua conta para ver o painel
               </p>
             </div>
-            <a href={LINKS.testeGratis} className="btn-ghost-light w-full shrink-0 rounded-xl px-6 py-3.5 text-[15px] md:w-auto">
+            <a href={LINKS.testeGratisPlanos} target="_blank" rel="noopener noreferrer" className="btn-ghost-light w-full shrink-0 rounded-xl px-6 py-3.5 text-[15px] md:w-auto">
               Testar 7 dias grátis
             </a>
           </div>

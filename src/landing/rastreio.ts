@@ -161,12 +161,8 @@ export function iniciarRastreio() {
             /* ignora */
           }
           enviar('compra', atual, oferta);
-        } else if (
-          href.includes('membros.appfinancasdoservidor.digital/cadastro') ||
-          (href.includes('wa.me/5554994197878') && /teste/i.test(decodeURIComponent(href)))
-        ) {
-          // teste grátis: hoje vai para o cadastro do painel (antes ia para o WhatsApp).
-          // O tipo continua 'whatsapp' para não misturar com os números antigos do painel /admin/2026.
+        } else if (href.includes('wa.me/5554994197878') && /test|gr[aá]tis/i.test(decodeURIComponent(href))) {
+          // teste grátis: abre o WhatsApp do assistente (de 07/12 a 08/12/2026 abriu o cadastro do painel)
           enviar('whatsapp', atual);
         }
       },

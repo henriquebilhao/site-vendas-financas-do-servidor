@@ -74,16 +74,30 @@ export function comOrigemPainel(link: string): string {
 
 const ABREVIADAS: Record<string, string> = { instagram: 'ig', facebook: 'fb', whatsapp: 'wa' };
 
-/** WhatsApp não aceita UTM: a origem vai como um código curto no fim da mensagem, ex.: [ig-bio-perfil]. */
-export function comOrigemWhatsApp(link: string): string {
-  if (!origem) return link;
+/** Código curto da origem para o WhatsApp, ex.: "ig-bio-perfil". Null se o visitante chegou sem link marcado. */
+function codigoDaOrigem(): string | null {
+  if (!origem) return null;
   const [fonte, meio, campanha] = origem.split('|');
-  const codigo = [
+  return [
     (ABREVIADAS[fonte] ?? fonte).replace(/-/g, ''),
     (meio || 'link').replace(/-/g, ''),
     campanha,
   ]
     .filter(Boolean)
     .join('-');
-  return `${link}+%5B${codigo}%5D`;
+}
+
+/** WhatsApp não aceita UTM: a origem vai como um código curto no fim da mensagem, ex.: [ig-bio-perfil]. */
+export function comOrigemWhatsApp(link: string): string {
+  const codigo = codigoDaOrigem();
+  return codigo ? `${link}+%5B${codigo}%5D` : link;
+}
+
+/** Botão de teste grátis: abre o WhatsApp com o código já escrito.
+    Vale a origem do link marcado (anúncio, bio...). Sem ela, o código diz qual botão do site foi clicado
+    ("site-topo" / "site-planos"). O robô lê o código entre colchetes e grava na conta (vale o primeiro). */
+export function linkTesteWhatsApp(numero: string, botao: 'site-topo' | 'site-planos' | 'site-rodape'): string {
+  const codigo = codigoDaOrigem() ?? botao;
+  const texto = `Olá! Vim pelo site [${codigo}] e quero testar o Finanças do Servidor por 7 dias grátis.`;
+  return `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
 }

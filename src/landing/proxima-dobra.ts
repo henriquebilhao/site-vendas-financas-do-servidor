@@ -1,5 +1,5 @@
 /* Botões "Quero meu assistente" / "Começar agora": em vez de pular direto para os planos,
-   cada clique desce para a dobra seguinte, até chegar nos planos.
+   cada clique desce para a próxima dobra que também tem botão (pula as que não têm), até chegar nos planos.
    Basta o link ter o atributo data-proxima (o href="#planos" fica de reserva, se o script falhar).
    Depois dos planos (dúvidas, quem somos), o botão volta para os planos. */
 
@@ -24,7 +24,8 @@ function destino(link: Element): HTMLElement | null {
   const i = lista.findIndex((s) => s === dobraAtual(link, lista));
   const iPlanos = lista.findIndex((s) => s === planos);
   if (i < 0 || iPlanos < 0 || i >= iPlanos) return planos;
-  return lista[i + 1] ?? planos;
+  // próxima dobra com botão; se não houver antes dos planos, os planos
+  return lista.slice(i + 1, iPlanos).find((s) => s.querySelector('a[data-proxima]')) ?? planos;
 }
 
 export function iniciarProximaDobra() {

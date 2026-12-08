@@ -145,15 +145,8 @@ export const Footer: React.FC = () => (
         <a href={`mailto:${LINKS.suporteEmail}`} className="flex items-start gap-2 break-all text-slate-300 hover:text-white">
           <Mail className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" /> {LINKS.suporteEmail}
         </a>
-        <p className="mt-2 leading-relaxed">Dúvidas, cancelamento ou reembolso: fale com a gente por e-mail ou WhatsApp.</p>
-        <a
-          href={LINKS.suporteWhatsapp}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-2.5 text-[14px] font-semibold text-slate-950 transition hover:bg-emerald-400"
-        >
-          <MessageCircle className="h-4 w-4" /> WhatsApp do suporte
-        </a>
+        {/* WhatsApp do suporte fica só para clientes (painel e mensagens do robô); no site, só o e-mail */}
+        <p className="mt-2 leading-relaxed">Dúvidas, cancelamento ou reembolso: fale com a gente por e-mail.</p>
         <p className="mb-3 mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">Redes sociais</p>
         <div className="flex flex-wrap gap-2.5">
           <a

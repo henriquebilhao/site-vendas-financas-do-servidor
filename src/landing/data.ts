@@ -29,7 +29,6 @@ export const LINKS = {
   testeGratisPlanos: linkTesteWhatsApp('5554994197878', 'site-planos'),
   testeGratisRodape: linkTesteWhatsApp('5554994197878', 'site-rodape'),
   instagram: 'https://www.instagram.com/appfinancasdoservidor/',
-  suporteWhatsapp: 'https://wa.me/5554991412399',
   whatsappAgente: 'https://wa.me/5554994197878',
   areaCliente: comOrigemPainel('https://membros.appfinancasdoservidor.digital'),
   suporteEmail: 'suporte@appfinancasdoservidor.digital',

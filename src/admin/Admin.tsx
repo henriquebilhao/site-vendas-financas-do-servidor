@@ -60,6 +60,8 @@ const OFERTAS: Record<string, string> = {
   hljd903u: 'Anual',
 };
 const nomeOferta = (o: string | null | undefined) => (o ? (OFERTAS[o] ?? o) : 'plano não identificado');
+/* Clique no teste grátis: o campo "oferta" guarda qual botão do site foi clicado (desde 08/12/2026). */
+const BOTOES: Record<string, string> = { 'site-topo': 'botão do topo', 'site-planos': 'botão dos planos', 'site-rodape': 'botão do rodapé' };
 
 /* A Hotmart não devolve quem clicou, então a ligação entre clique e compra é provável, não certa:
    mesma origem e a compra veio até 3 horas depois do clique. */
@@ -484,7 +486,7 @@ export default function Admin() {
                         <div>
                           <div className="font-medium text-slate-100">
                             {NOME_TIPO[u.tipo]}
-                            {u.tipo === 'compra' ? ` · ${nomeOferta(u.oferta)}` : ''}
+                            {u.tipo === 'compra' ? ` · ${nomeOferta(u.oferta)}` : u.tipo === 'whatsapp' && u.oferta ? ` · ${BOTOES[u.oferta] ?? u.oferta}` : ''}
                           </div>
                           {u.tipo === 'compra' && (
                             <span

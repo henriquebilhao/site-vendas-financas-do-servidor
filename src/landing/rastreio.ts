@@ -162,8 +162,8 @@ export function iniciarRastreio() {
           }
           enviar('compra', atual, oferta);
         } else if (href.includes('wa.me/5554994197878') && /test|gr[aá]tis/i.test(decodeURIComponent(href))) {
-          // teste grátis: abre o WhatsApp do assistente (de 07/12 a 08/12/2026 abriu o cadastro do painel)
-          enviar('whatsapp', atual);
+          // teste grátis: abre o WhatsApp do assistente; o botão clicado (topo/planos/rodapé) vai no campo "oferta"
+          enviar('whatsapp', atual, a.getAttribute('data-botao') ?? '');
         }
       },
       true,

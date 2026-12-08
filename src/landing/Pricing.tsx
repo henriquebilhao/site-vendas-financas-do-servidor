@@ -377,7 +377,7 @@ export const Pricing: React.FC = () => {
               <ul className="my-3.5 flex-1 space-y-1.5 border-t border-slate-200 pt-4">
                 <BaseCurta />
               </ul>
-              <a href={LINKS.testeGratisPlanos} target="_blank" rel="noopener noreferrer" className="btn-ghost-light w-full rounded-xl py-3.5 text-[15px]">
+              <a href={LINKS.testeGratisPlanos} data-botao="site-planos" target="_blank" rel="noopener noreferrer" className="btn-ghost-light w-full rounded-xl py-3.5 text-[15px]">
                 Testar 7 dias grátis
               </a>
               <p className="mt-2 text-center text-[12px] leading-snug text-slate-500">Abre o WhatsApp do assistente. Depois você cria sua conta.</p>
@@ -453,7 +453,7 @@ export const Pricing: React.FC = () => {
                 assistente com a mensagem pronta; depois você cria sua conta para ver o painel
               </p>
             </div>
-            <a href={LINKS.testeGratisPlanos} target="_blank" rel="noopener noreferrer" className="btn-ghost-light w-full shrink-0 rounded-xl px-6 py-3.5 text-[15px] md:w-auto">
+            <a href={LINKS.testeGratisPlanos} data-botao="site-planos" target="_blank" rel="noopener noreferrer" className="btn-ghost-light w-full shrink-0 rounded-xl px-6 py-3.5 text-[15px] md:w-auto">
               Testar 7 dias grátis
             </a>
           </div>

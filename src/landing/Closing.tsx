@@ -159,6 +159,7 @@ export const Footer: React.FC = () => (
           </a>
           <a
             href={LINKS.testeGratisRodape}
+            data-botao="site-rodape"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-[14px] font-semibold text-slate-200 transition hover:border-emerald-400/60 hover:text-white"

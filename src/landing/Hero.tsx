@@ -264,9 +264,8 @@ export const Hero: React.FC = () => (
           <p className="mb-2 font-semibold text-white">O que acontece quando você clica em “Testar 7 dias grátis”:</p>
           <ol className="space-y-1.5">
             <li><b className="text-amber-300">1.</b> Abre o WhatsApp do assistente com a mensagem pronta. É só enviar.</li>
-            {/* enquanto o robô ainda pede o cadastro antes do 1º gasto (etapa 2 do briefing muda isso) */}
-            <li><b className="text-amber-300">2.</b> O assistente te responde com o link para criar sua conta: 7 dias grátis, sem cartão de crédito.</li>
-            <li><b className="text-amber-300">3.</b> Pronto: é só mandar seus gastos no WhatsApp e acompanhar tudo no painel.</li>
+            <li><b className="text-amber-300">2.</b> Seu teste de 7 dias grátis começa na hora, sem cartão. Manda seu primeiro gasto (ex.: “almoço 32”) e veja registrar.</li>
+            <li><b className="text-amber-300">3.</b> Depois é só passar seu nome e e-mail para liberar o painel, com tudo o que você já mandou.</li>
           </ol>
         </div>
 

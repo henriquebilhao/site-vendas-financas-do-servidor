@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Diagnóstico financeiro do servidor em 2 minutos - Finanças do Servidor</title>
-    <meta name="description" content="Responda 6 perguntas rápidas e veja a nota das suas finanças, com 3 dicas práticas para o seu salário de servidor público. Grátis." />
-    <meta property="og:title" content="Diagnóstico financeiro do servidor em 2 minutos" />
-    <meta property="og:description" content="6 perguntas rápidas, sua nota e 3 dicas práticas para organizar o salário. Grátis." />
+    <title>Controle financeiro completo para servidor - Finanças do Servidor</title>
+    <meta name="description" content="Responda 6 perguntas, veja o que mais pesa no seu salário e conheça o app: registro pelo WhatsApp, painel, calculadora, simuladores e diagnóstico." />
+    <meta property="og:title" content="Controle financeiro completo para servidor" />
+    <meta property="og:description" content="Responda 6 perguntas e veja o que mais pesa no seu salário e como resolver." />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/png" href="/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +14,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <!-- Meta Pixel Code -->
     <script>
+      // Prévia da Vercel (*.vercel.app) não carrega o Pixel, para não sujar os números do anúncio
+      if (!/\.vercel\.app$/.test(location.hostname)) {
       !function(f,b,e,v,n,t,s)
       {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -27,13 +29,14 @@
       fbq('init', '2111306882932626');
       fbq('track', 'PageView');
       fbq('track', 'ViewContent', { content_name: 'diagnostico' });
-      // Clique na Hotmart (resultado do diagnóstico) = InitiateCheckout, igual à página principal
+      // Clique na Hotmart (etapa dos planos) = InitiateCheckout, igual à página principal
       document.addEventListener('click', function (ev) {
         var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
         if (a && (a.getAttribute('href') || '').indexOf('pay.hotmart.com') !== -1) {
           fbq('track', 'InitiateCheckout', { currency: 'BRL' });
         }
       }, true);
+      }
     </script>
     <noscript><img height="1" width="1" style="display:none"
       src="https://www.facebook.com/tr?id=2111306882932626&ev=PageView&noscript=1" /></noscript>

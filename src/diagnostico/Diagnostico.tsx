@@ -78,13 +78,12 @@ export default function Diagnostico() {
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!resultado) return;
+    if (PREVIA) return setEtapa('resultado');
     setErro('');
     if (nome.trim().length < 2) return setErro('Digite seu nome.');
     const digitos = celular.replace(/\D/g, '');
     if (digitos.length < 10 || digitos.length > 11) return setErro('Digite o WhatsApp com DDD, por exemplo (61) 99999-9999.');
     if (!aceito) return setErro('Para ver o resultado, marque a caixa de consentimento.');
-
-    if (PREVIA) return setEtapa('resultado');
 
     const q = new URLSearchParams(window.location.search);
     const { origem, visitante } = visitaAtual();
@@ -132,7 +131,7 @@ export default function Diagnostico() {
       <Topo />
       {PREVIA && (
         <p className="bg-amber-400 px-4 py-1.5 text-center text-xs font-semibold text-navy-950">
-          Prévia: nada do que você preencher aqui é salvo
+          Prévia: nada é salvo, pode avançar sem preencher
         </p>
       )}
       <main className="mx-auto max-w-xl px-4 pb-16 pt-8 sm:pt-12">

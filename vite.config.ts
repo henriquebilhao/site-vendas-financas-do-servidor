@@ -14,6 +14,8 @@ export default defineConfig(() => {
           obrigado: path.resolve(import.meta.dirname, 'obrigado/index.html'),
           // Painel /admin (origem das visitas): não indexado, sem Pixel, exige login de admin
           admin: path.resolve(import.meta.dirname, 'admin/2026/index.html'),
+          // Isca dos anúncios (captação de leads): diagnóstico financeiro em 2 minutos
+          diagnostico: path.resolve(import.meta.dirname, 'diagnostico/index.html'),
         },
       },
     },

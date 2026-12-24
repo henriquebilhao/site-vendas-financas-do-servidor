@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diagnóstico financeiro do servidor em 2 minutos - Finanças do Servidor</title>
+    <meta name="description" content="Responda 6 perguntas rápidas e veja a nota das suas finanças, com 3 dicas práticas para o seu salário de servidor público. Grátis." />
+    <meta property="og:title" content="Diagnóstico financeiro do servidor em 2 minutos" />
+    <meta property="og:description" content="6 perguntas rápidas, sua nota e 3 dicas práticas para organizar o salário. Grátis." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      // Só o pixel do Witor (ver index.html). Nesta página: PageView + ViewContent ao abrir;
+      // Lead só quando o formulário é aceito pelo servidor (src/diagnostico/Diagnostico.tsx).
+      fbq('init', '2111306882932626');
+      fbq('track', 'PageView');
+      fbq('track', 'ViewContent', { content_name: 'diagnostico' });
+      // Clique na Hotmart (resultado do diagnóstico) = InitiateCheckout, igual à página principal
+      document.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+        if (a && (a.getAttribute('href') || '').indexOf('pay.hotmart.com') !== -1) {
+          fbq('track', 'InitiateCheckout', { currency: 'BRL' });
+        }
+      }, true);
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=2111306882932626&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
+  </head>
+  <body class="bg-navy-900 text-slate-100 antialiased selection:bg-amber-400 selection:text-black">
+    <div id="root"></div>
+    <script type="module" src="/src/diagnostico/main.tsx"></script>
+  </body>
+</html>

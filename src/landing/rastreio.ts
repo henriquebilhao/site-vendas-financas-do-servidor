@@ -128,6 +128,18 @@ function enviar(tipo: 'visita' | 'whatsapp' | 'compra', e: Entrada, oferta?: str
   }
 }
 
+/** Origem e código do visitante desta visita (usados no formulário do /diagnostico). */
+export function visitaAtual(): { origem: string; visitante: string | null } {
+  try {
+    const salva = lerEntrada();
+    const origem = classificar(new URLSearchParams(window.location.search), hostDoReferrer());
+    if (salva && (!semMarcacao(salva.origem) || semMarcacao(origem))) return { origem: salva.origem, visitante: salva.v };
+    return { origem, visitante: salva?.v ?? null };
+  } catch {
+    return { origem: 'direto|direto', visitante: null };
+  }
+}
+
 function ativo() {
   const h = window.location.hostname;
   if (!SITES.includes(h)) return false; // localhost, prévias da Vercel etc.

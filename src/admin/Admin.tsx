@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../landing/supabase-publico';
 import { BlocoOrigem, Campo, Expansivel, fmtCompleta } from './Detalhes';
+import Leads from './Leads';
 
 type Periodo = 'hoje' | '7d' | '30d';
 type Evento = { origem: string; tipo: 'visita' | 'whatsapp' | 'compra'; n: number; visitantes: number };
@@ -290,6 +291,7 @@ export default function Admin() {
   const [token, setToken] = useState<string | null>(() => sessionStorage.getItem(TOKEN));
   const [aviso, setAviso] = useState('');
   const [periodo, setPeriodo] = useState<Periodo>('7d');
+  const [aba, setAba] = useState<'visitas' | 'leads'>(() => (window.location.hash === '#leads' ? 'leads' : 'visitas'));
   const [resumo, setResumo] = useState<Resumo | null>(null);
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState('');
@@ -360,6 +362,27 @@ export default function Admin() {
         </button>
       </header>
 
+      <div role="tablist" aria-label="Seção" className="mt-5 flex gap-2 border-b border-white/10">
+        {([['visitas', 'Visitas e vendas'], ['leads', 'Leads do diagnóstico']] as const).map(([id, nome]) => (
+          <button
+            key={id}
+            role="tab"
+            aria-selected={aba === id}
+            onClick={() => {
+              setAba(id);
+              history.replaceState(null, '', id === 'leads' ? '#leads' : window.location.pathname);
+            }}
+            className={`-mb-px border-b-2 px-3 py-2 text-sm font-semibold ${aba === id ? 'border-amber-400 text-white' : 'border-transparent text-slate-400'}`}
+          >
+            {nome}
+          </button>
+        ))}
+      </div>
+
+      {aba === 'leads' ? (
+        <Leads token={token} aoExpirar={sair} />
+      ) : (
+      <>
       <div role="tablist" aria-label="Período" className="mt-5 inline-flex rounded-xl border border-white/10 bg-white/5 p-1">
         {PERIODOS.map((p) => (
           <button
@@ -540,6 +563,8 @@ export default function Admin() {
             origem os que chegaram depois de 26/11/2026. Quem comprou antes aparece como "Sem registro".
           </p>
         </div>
+      )}
+      </>
       )}
     </div>
   );

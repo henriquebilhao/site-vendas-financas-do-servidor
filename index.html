@@ -35,9 +35,8 @@
         var h = a.getAttribute('href') || '';
         if (h.indexOf('pay.hotmart.com') !== -1) {
           fbq('track', 'InitiateCheckout', { currency: 'BRL' });
-        } else if (h.indexOf('wa.me/5554994197878') !== -1) {
-          fbq('track', 'Lead');
         }
+        // Lead agora é só o formulário do /diagnostico (24/12/2026); clique no WhatsApp não conta mais.
       }, true);
     </script>
     <noscript><img height="1" width="1" style="display:none"

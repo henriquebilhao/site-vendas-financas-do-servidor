@@ -45,7 +45,7 @@ const FAQ = [
   },
   {
     q: 'Tem limite de mensagens ou de registros?',
-    a: 'Não. Os registros são ilimitados em todos os planos, inclusive no teste grátis.',
+    a: 'Não. Os registros são ilimitados em todos os planos.',
   },
   {
     q: 'Como funciona a garantia de 7 dias?',
@@ -157,14 +157,12 @@ export const Footer: React.FC = () => (
           >
             <Instagram className="h-4 w-4 text-pink-400" /> Instagram
           </a>
+          {/* era "WhatsApp do assistente (teste grátis)"; sem teste grátis desde 24/12/2026 */}
           <a
-            href={LINKS.testeGratisRodape}
-            data-botao="site-rodape"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#planos"
             className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-[14px] font-semibold text-slate-200 transition hover:border-emerald-400/60 hover:text-white"
           >
-            <MessageCircle className="h-4 w-4 text-emerald-400" /> WhatsApp do assistente (teste grátis)
+            <MessageCircle className="h-4 w-4 text-emerald-400" /> Ver planos
           </a>
         </div>
       </div>

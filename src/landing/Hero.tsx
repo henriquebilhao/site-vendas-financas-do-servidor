@@ -249,25 +249,13 @@ export const Hero: React.FC = () => (
           <a href="#planos" data-proxima className="btn-gold rounded-full px-7 py-4 text-[16px]">
             Quero meu assistente <ArrowRight className="h-5 w-5" />
           </a>
+          {/* era "Testar 7 dias grátis" (WhatsApp); sem teste grátis desde 24/12/2026, desce direto aos planos */}
           <a
-            href={LINKS.testeGratisTopo}
-            data-botao="site-topo"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#planos"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-4 text-[16px] font-semibold text-white transition hover:border-white/30 hover:bg-white/5"
           >
-            <MessageCircle className="h-5 w-5 text-emerald-400" /> Testar 7 dias grátis
+            Ver planos
           </a>
-        </div>
-
-        {/* o que acontece depois do clique no teste grátis (sem isso a pessoa não sabe o próximo passo) */}
-        <div className="mx-auto mt-5 max-w-xl rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left text-[14px] leading-snug text-slate-300 lg:mx-0">
-          <p className="mb-2 font-semibold text-white">O que acontece quando você clica em “Testar 7 dias grátis”:</p>
-          <ol className="space-y-1.5">
-            <li><b className="text-amber-300">1.</b> Abre o WhatsApp do assistente com a mensagem pronta. É só enviar.</li>
-            <li><b className="text-amber-300">2.</b> Seu teste de 7 dias grátis começa na hora, sem cartão. Manda seu primeiro gasto (ex.: “almoço 32”) e veja registrar.</li>
-            <li><b className="text-amber-300">3.</b> Depois é só passar seu nome e e-mail para liberar o painel, com tudo o que você já mandou.</li>
-          </ol>
         </div>
 
         <div

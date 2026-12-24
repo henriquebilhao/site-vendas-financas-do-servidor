@@ -1,4 +1,4 @@
-import { comOrigemHotmart, comOrigemPainel, linkTesteWhatsApp } from './origem';
+import { comOrigemHotmart, comOrigemPainel } from './origem';
 
 /* Fim da condição de lançamento (horário de Brasília).
    O cronômetro do topo conta até aqui e some sozinho quando a data passa. */
@@ -23,11 +23,8 @@ export const LINKS = {
   trimestralSem: checkout('yrgr5ya5'),
   trimestralCom: checkout('llojfdtp'),
   anual: checkout('hljd903u'),
-  /* Teste grátis (briefing de rastreamento, dez/2026): WhatsApp é o passo 1, cadastro é o passo 2.
-     O botão abre o WhatsApp do assistente com o código da origem já escrito na mensagem. */
-  testeGratisTopo: linkTesteWhatsApp('5554994197878', 'site-topo'),
-  testeGratisPlanos: linkTesteWhatsApp('5554994197878', 'site-planos'),
-  testeGratisRodape: linkTesteWhatsApp('5554994197878', 'site-rodape'),
+  /* Teste grátis de 7 dias encerrado em 24/12/2026 (decisão do Henrique): só tem acesso quem compra na Hotmart.
+     Os antigos botões "Testar 7 dias grátis" viraram "Ver planos" (#planos). */
   instagram: 'https://www.instagram.com/appfinancasdoservidor/',
   whatsappAgente: 'https://wa.me/5554994197878',
   areaCliente: comOrigemPainel('https://membros.appfinancasdoservidor.digital'),

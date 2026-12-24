@@ -72,13 +72,4 @@ export function comOrigemPainel(link: string): string {
   return url.toString();
 }
 
-/** Botão de teste grátis: abre o WhatsApp com a mensagem pronta, sem código no texto (pedido do Witor, 08/12/2026).
-    O robô reconhece a frase ("Vim pelo site" / "Vi os planos no site") e grava a origem; qual botão foi clicado
-    (topo, planos, rodapé) fica registrado no clique, por dentro (rastreio.ts, atributo data-botao). */
-export function linkTesteWhatsApp(numero: string, botao: 'site-topo' | 'site-planos' | 'site-rodape'): string {
-  const texto =
-    botao === 'site-planos'
-      ? 'Olá! Vi os planos no site e quero testar o Finanças do Servidor por 7 dias grátis.'
-      : 'Olá! Vim pelo site e quero testar o Finanças do Servidor por 7 dias grátis.';
-  return `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
-}
+/* linkTesteWhatsApp (botão "Testar 7 dias grátis") removido em 24/12/2026: fim do teste grátis. */

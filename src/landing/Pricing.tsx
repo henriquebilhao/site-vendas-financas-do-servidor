@@ -307,9 +307,9 @@ export const Pricing: React.FC = () => {
           </div>
         </Reveal>
 
-        {/* celular e tablet: Anual, Mensal, Trimestral e o teste grátis embaixo, numa faixa.
-            computador (4 colunas): Teste grátis, Mensal, Trimestral, Anual (como era antes) */}
-        <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-4">
+        {/* celular e tablet: Anual, Mensal, Trimestral. Computador (3 colunas): Mensal, Trimestral, Anual.
+            O cartão "Teste grátis" saiu em 24/12/2026 (fim do teste grátis de 7 dias). */}
+        <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
           {/* Anual: primeiro no celular e no tablet; por último no computador */}
           <Reveal className="xl:order-last" delay={0.15}>
             <div className="relative flex h-full flex-col rounded-3xl border-2 border-amber-400 bg-gradient-to-b from-navy-700 to-navy-900 p-5 shadow-2xl sm:p-6 shadow-navy-900/30">
@@ -361,26 +361,6 @@ export const Pricing: React.FC = () => {
               <a href={LINKS.anual} target="_blank" rel="noopener noreferrer" className="btn-gold w-full rounded-xl py-3.5 text-[15px]">
                 Assinar plano anual <ArrowRight className="h-4 w-4" />
               </a>
-            </div>
-          </Reveal>
-
-          {/* Grátis: cartão só no computador (no celular fica a faixa embaixo dos planos) */}
-          <Reveal className="hidden xl:block">
-            <div className="card-light flex h-full flex-col p-5 sm:p-6">
-              <h3 className="font-display text-xl font-bold text-navy-900">Teste grátis</h3>
-              <p className="mt-1 text-[13px] text-slate-600">Use o assistente por 7 dias</p>
-              <div className="mt-4">
-                <p className="text-[13px] text-transparent">.</p>
-                <p className="font-display text-[2.35rem] leading-none font-bold text-navy-900"><span className="text-2xl">R$</span> 0</p>
-                <p className="mt-1 text-[14px] text-emerald-600">sem cartão de crédito</p>
-              </div>
-              <ul className="my-3.5 flex-1 space-y-1.5 border-t border-slate-200 pt-4">
-                <BaseCurta />
-              </ul>
-              <a href={LINKS.testeGratisPlanos} data-botao="site-planos" target="_blank" rel="noopener noreferrer" className="btn-ghost-light w-full rounded-xl py-3.5 text-[15px]">
-                Testar 7 dias grátis
-              </a>
-              <p className="mt-2 text-center text-[12px] leading-snug text-slate-500">Abre o WhatsApp do assistente. Depois você cria sua conta.</p>
             </div>
           </Reveal>
 
@@ -442,22 +422,6 @@ export const Pricing: React.FC = () => {
             </div>
           </Reveal>
         </div>
-
-        {/* Teste grátis no celular e no tablet (no computador é o 1º cartão). Abre o WhatsApp do assistente */}
-        <Reveal className="mt-5 xl:hidden">
-          <div className="card-light flex flex-col items-center gap-4 p-5 text-center sm:p-6 md:flex-row md:justify-between md:text-left">
-            <div>
-              <h3 className="font-display text-xl font-bold text-navy-900">Teste grátis por 7 dias</h3>
-              <p className="mt-1 text-[14px] text-slate-600">
-                <b className="text-navy-900">R$ 0</b> · <span className="text-emerald-600">sem cartão de crédito</span> · abre o WhatsApp do
-                assistente com a mensagem pronta; depois você cria sua conta para ver o painel
-              </p>
-            </div>
-            <a href={LINKS.testeGratisPlanos} data-botao="site-planos" target="_blank" rel="noopener noreferrer" className="btn-ghost-light w-full shrink-0 rounded-xl px-6 py-3.5 text-[15px] md:w-auto">
-              Testar 7 dias grátis
-            </a>
-          </div>
-        </Reveal>
 
         <Reveal className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-5 rounded-3xl border border-slate-200 bg-white shadow-sm p-6 text-center sm:flex-row sm:p-8 sm:text-left">
           <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-navy-900 text-amber-400">

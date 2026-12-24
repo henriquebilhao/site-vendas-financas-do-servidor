@@ -115,7 +115,7 @@ const CartaoFerramenta: React.FC<{ f: Ferramenta; principal: boolean }> = ({ f, 
 export const EtapaApp: React.FC<{ primeira: FerramentaId; avancar: () => void; voltar: () => void }> = ({ primeira, avancar, voltar }) => {
   const lista = [...FERRAMENTAS].sort((a, b) => Number(b.id === primeira) - Number(a.id === primeira));
   return (
-    <section className="pb-20">
+    <section>
       <Voltar onClick={voltar} />
       <h2 className="mt-1 font-display text-[1.7rem] font-bold leading-tight text-white text-balance">
         Um controle financeiro completo, feito para servidor
@@ -176,7 +176,7 @@ const PLANOS = [
     extras: [
       'Simuladores de crédito e amortização',
       'Diagnóstico financeiro completo',
-      'Um dependente incluso',
+      'Dependente incluso, sem custo extra',
       'Comunidade VIP e encontro mensal ao vivo',
     ],
     botao: 'Assinar o Anual',

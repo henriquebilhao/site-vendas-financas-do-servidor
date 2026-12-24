@@ -260,7 +260,8 @@ export default function Diagnostico() {
         )}
         {etapa === 'planos' && <EtapaPlanos voltar={() => setEtapa('app')} />}
       </main>
-      <footer className="border-t border-white/5 px-4 py-6 text-center text-xs text-slate-500">
+      {/* na etapa do app há um botão fixo embaixo: sobra espaço para ele não cobrir o rodapé */}
+      <footer className={`border-t border-white/5 px-4 pt-6 text-center text-xs text-slate-500 ${etapa === 'app' ? 'pb-32' : 'pb-6'}`}>
         Finanças do Servidor ·{' '}
         <a href={POLITICA} target="_blank" rel="noopener" className="underline">
           Política de Privacidade

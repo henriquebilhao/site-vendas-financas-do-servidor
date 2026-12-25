@@ -2,6 +2,8 @@
    Fluxo (pedido do Henrique, 24/12/2026): 6 perguntas -> formulário (nome, WhatsApp, e-mail opcional,
    consentimento) -> resultado com a nota e o problema que mais pesa -> um pouco do app -> planos (Hotmart).
    O lead já fica salvo no formulário, mesmo que a pessoa saia nas etapas seguintes.
+   Sem campo escondido contra robôs: o preenchimento automático do celular escrevia nele e a função
+   descartava a pessoa sem avisar (5 de 8 envios em 25/12/2026). Não recolocar.
    O formulário vai para a função lead-site do Supabase (grava em site_leads com a chave de serviço).
    O evento Lead do Pixel só dispara depois que o servidor aceitou, com o mesmo event_id que a
    função manda para a API de Conversões (a Meta não conta em dobro).
@@ -56,7 +58,6 @@ export default function Diagnostico() {
   const [celular, setCelular] = useState('');
   const [email, setEmail] = useState('');
   const [aceito, setAceito] = useState(false);
-  const [robo, setRobo] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState('');
   // um só por visita: se a pessoa precisar enviar de novo, a Meta não conta dois leads
@@ -98,7 +99,6 @@ export default function Diagnostico() {
           celular: digitos,
           email: email.trim() || null,
           consentimento: aceito,
-          site: robo,
           event_id: eventId,
           diagnostico: { respostas, nota: resultado.nota, nivel: resultado.nivel },
           origem,
@@ -215,17 +215,6 @@ export default function Diagnostico() {
                   className="mt-1 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-base text-white outline-none focus:border-amber-400"
                 />
               </label>
-              {/* campo escondido contra robôs */}
-              <input
-                type="text"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                value={robo}
-                onChange={(e) => setRobo(e.target.value)}
-                className="absolute -left-[9999px] h-0 w-0 opacity-0"
-                name="site"
-              />
               <label className="flex items-start gap-3 pt-1 text-sm leading-relaxed text-slate-300">
                 <input
                   type="checkbox"

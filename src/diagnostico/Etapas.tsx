@@ -1,7 +1,8 @@
 /* Etapas depois do formulário: resultado -> um pouco do app -> planos (cada um no seu checkout da Hotmart). */
 import React from 'react';
+import { BarChart3, Bell, Calculator, CreditCard, FileText, LineChart, Target, TrendingUp } from 'lucide-react';
 import { ANUAL_12X, LINKS, PRECOS, brl } from '../landing/data';
-import { FERRAMENTAS, NIVEIS, type Ferramenta, type FerramentaId, type Resultado } from './conteudo';
+import { FERRAMENTAS, GRUPOS, NIVEIS, type Extra, type Ferramenta, type Resultado } from './conteudo';
 
 const Voltar: React.FC<{ onClick: () => void }> = ({ onClick }) => (
   <button onClick={onClick} className="-ml-2 px-2 py-2 text-sm text-slate-400 underline underline-offset-2">
@@ -84,8 +85,72 @@ const ConversaExemplo: React.FC = () => (
   </div>
 );
 
+/* Aviso de meta no formato da mensagem real do assistente, com valores de exemplo */
+const AlertaExemplo: React.FC = () => (
+  <div className="wa-wallpaper px-3 py-4 text-[14px] leading-[19px] text-[#111b21]">
+    <div className="w-fit max-w-[90%] rounded-lg rounded-tl-none bg-white px-3 py-2 shadow-sm">
+      ⚠️ <b>Alerta de meta: Mercado do mês</b>
+      <span className="mt-2 block">
+        Carlos, você já usou <b>86%</b> do limite deste mês: R$ 1.204,30 de R$ 1.400,00.
+      </span>
+      <span className="mt-2 block">
+        Ainda restam <b>R$ 195,70</b>. 💡
+      </span>
+    </div>
+  </div>
+);
+
+const ICONES: Record<Extra['icone'], React.ElementType> = {
+  meta: Target,
+  lembrete: Bell,
+  resumo: BarChart3,
+  cartao: CreditCard,
+  simular: Calculator,
+  previsto: LineChart,
+  relatorio: FileText,
+  investir: TrendingUp,
+};
+
+const ListaExtras: React.FC<{ extras: Extra[]; alerta?: boolean }> = ({ extras, alerta }) => (
+  <div className="card overflow-hidden">
+    {alerta && <AlertaExemplo />}
+    <ul className="divide-y divide-white/10 px-5">
+      {extras.map((e) => {
+        const Icone = ICONES[e.icone];
+        return (
+          <li key={e.nome} className="flex gap-3.5 py-4">
+            <Icone aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
+            <div className="min-w-0">
+              <h4 className="font-display text-base font-bold leading-snug text-white">{e.nome}</h4>
+              <p className="mt-0.5 text-[15px] leading-snug text-slate-300">{e.texto}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+);
+
+/* Os outros pontos que a pessoa marcou, cada um com o recurso que ajuda */
+const TambemAjuda: React.FC<{ itens: Resultado['tambem'] }> = ({ itens }) => (
+  <div className="mt-8">
+    <h3 className="font-display text-xl font-bold text-white">Também ajuda no que você respondeu</h3>
+    <ul className="mt-3 space-y-4">
+      {itens.map((t) => (
+        <li key={t.problema} className="border-l-2 border-amber-400/60 pl-4">
+          <p className="text-sm text-slate-400">{t.problema}</p>
+          <p className="mt-0.5 text-[15px] leading-snug text-slate-200">
+            <b className="text-white">{t.recurso}:</b> {t.texto}
+            {t.soAnual && <span className="whitespace-nowrap font-semibold text-amber-300"> Só no plano Anual.</span>}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
 const CartaoFerramenta: React.FC<{ f: Ferramenta; principal: boolean }> = ({ f, principal }) => (
-  <li className={`card overflow-hidden ${principal ? 'border-amber-400' : ''}`}>
+  <div className={`card overflow-hidden ${principal ? 'border-amber-400' : ''}`}>
     <div className="p-5">
       {(principal || f.soAnual) && (
         <div className="mb-2.5 flex flex-wrap gap-2">
@@ -103,29 +168,39 @@ const CartaoFerramenta: React.FC<{ f: Ferramenta; principal: boolean }> = ({ f, 
         width={364}
         height={f.print.altura}
         decoding="async"
-        className={`block w-full border-t border-white/10 bg-[#0b0d12] object-cover ${principal ? 'h-80' : 'h-60'}`}
+        className={`block w-full border-t border-white/10 bg-[#0b0d12] object-cover ${principal ? 'h-80' : 'h-52'}`}
         style={{ objectPosition: f.print.posicao }}
       />
     ) : (
       <ConversaExemplo />
     )}
-  </li>
+  </div>
 );
 
-export const EtapaApp: React.FC<{ primeira: FerramentaId; avancar: () => void; voltar: () => void }> = ({ primeira, avancar, voltar }) => {
-  const lista = [...FERRAMENTAS].sort((a, b) => Number(b.id === primeira) - Number(a.id === primeira));
+export const EtapaApp: React.FC<{ r: Resultado; avancar: () => void; voltar: () => void }> = ({ r, avancar, voltar }) => {
+  const principal = FERRAMENTAS.find((f) => f.id === r.ferramenta)!;
   return (
     <section>
       <Voltar onClick={voltar} />
       <h2 className="mt-1 font-display text-[1.7rem] font-bold leading-tight text-white text-balance">
         Um controle financeiro completo, feito para servidor
       </h2>
-      <p className="mt-2 text-slate-300">Veja o que você usa no dia a dia. As telas são do app, com valores de exemplo.</p>
-      <ul className="mt-6 space-y-5">
-        {lista.map((f) => (
-          <CartaoFerramenta key={f.id} f={f} principal={f.id === primeira} />
-        ))}
-      </ul>
+      <p className="mt-2 text-slate-300">Veja tudo o que você passa a ter. As telas são do app, com valores de exemplo.</p>
+      <div className="mt-6">
+        <CartaoFerramenta f={principal} principal />
+      </div>
+      {r.tambem.length > 0 && <TambemAjuda itens={r.tambem} />}
+      {GRUPOS.map((g) => (
+        <div key={g.titulo} className="mt-10">
+          <h3 className="font-display text-2xl font-bold text-white">{g.titulo}</h3>
+          <div className="mt-4 space-y-4">
+            {FERRAMENTAS.filter((f) => g.ferramentas.includes(f.id) && f.id !== principal.id).map((f) => (
+              <CartaoFerramenta key={f.id} f={f} principal={false} />
+            ))}
+            <ListaExtras extras={g.extras} alerta={g.alerta} />
+          </div>
+        </div>
+      ))}
       {/* botão sempre à mão no celular */}
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-white/10 bg-navy-950 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <button onClick={avancar} className="btn-gold mx-auto flex w-full max-w-xl rounded-xl py-4 text-lg">
@@ -204,9 +279,10 @@ export const EtapaPlanos: React.FC<{ voltar: () => void }> = ({ voltar }) => (
       <Itens
         itens={[
           'Registros ilimitados pelo WhatsApp',
-          'Painel no celular e no computador',
-          'Calculadora de distribuição da renda',
-          'Metas, cartão e lembretes de contas',
+          'Painel, saldo previsto e relatórios em PDF',
+          'Metas, lembretes de contas e resumo semanal',
+          'Cartões, faturas e parcelas',
+          'Calculadoras de renda e de investimento',
         ]}
       />
     </div>

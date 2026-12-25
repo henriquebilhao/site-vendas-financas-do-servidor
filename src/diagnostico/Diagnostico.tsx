@@ -245,7 +245,7 @@ export default function Diagnostico() {
 
         {etapa === 'resultado' && resultado && <EtapaResultado r={resultado} avancar={() => setEtapa('app')} />}
         {etapa === 'app' && resultado && (
-          <EtapaApp primeira={resultado.ferramenta} avancar={() => setEtapa('planos')} voltar={() => setEtapa('resultado')} />
+          <EtapaApp r={resultado} avancar={() => setEtapa('planos')} voltar={() => setEtapa('resultado')} />
         )}
         {etapa === 'planos' && <EtapaPlanos voltar={() => setEtapa('app')} />}
       </main>

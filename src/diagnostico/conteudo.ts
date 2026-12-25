@@ -12,6 +12,8 @@ export type Pergunta = {
   dica: string;
   solucao: string;
   ferramenta: FerramentaId;
+  /* versão curta, para a lista "Também ajuda no que você respondeu" */
+  curta: { recurso: string; texto: string; soAnual?: boolean };
 };
 
 /* pontos: 3 = ótimo ... 0 = precisa de atenção. */
@@ -27,6 +29,7 @@ export const PERGUNTAS: Pergunta[] = [
     dica: 'Anote todo gasto por 30 dias, até o cafezinho. Quem enxerga para onde o dinheiro vai quase sempre encontra gastos pequenos que, somados, pesam no mês.',
     solucao: 'No painel você vê quanto entrou, quanto saiu e quanto ainda sobra, com os gastos separados por categoria. Assim dá para agir antes de o dinheiro acabar.',
     ferramenta: 'painel',
+    curta: { recurso: 'Painel financeiro', texto: 'Mostra quanto entrou, quanto saiu e quanto ainda sobra.' },
   },
   {
     titulo: 'Você sabe quanto gastou no mês passado?',
@@ -38,6 +41,7 @@ export const PERGUNTAS: Pergunta[] = [
     dica: 'Registre cada gasto na hora em que ele acontece, nem que seja por áudio. Em um mês você sabe exatamente quanto vai para mercado, transporte, lazer e dívidas.',
     solucao: 'Você manda o gasto pelo WhatsApp, na hora em que ele acontece. O assistente registra, separa por categoria e mostra tudo no painel.',
     ferramenta: 'whatsapp',
+    curta: { recurso: 'Registro pelo WhatsApp', texto: 'Você manda o gasto na hora e vê para onde foi cada real.' },
   },
   {
     titulo: 'Quanto do seu salário vai para consignado e empréstimos?',
@@ -50,6 +54,7 @@ export const PERGUNTAS: Pergunta[] = [
     dica: 'Faça uma lista de todos os consignados: valor da parcela e quantas faltam. Antes de pegar outro, veja quanto sobra no mês e se não vale quitar primeiro o mais caro.',
     solucao: 'Os simuladores mostram quanto o empréstimo custa até o fim e quanto de juros você economiza se amortizar.',
     ferramenta: 'simuladores',
+    curta: { recurso: 'Simuladores de crédito', texto: 'Mostram o custo total e quanto de juros você economiza amortizando.', soAnual: true },
   },
   {
     titulo: 'Você tem uma reserva para imprevistos?',
@@ -62,6 +67,7 @@ export const PERGUNTAS: Pergunta[] = [
     dica: 'Comece pequeno: separe um valor fixo assim que o salário cair, antes de gastar. Uma primeira meta boa é juntar o equivalente a 1 mês dos seus gastos.',
     solucao: 'A calculadora mostra quanto separar do seu salário para a reserva, por mês, semana e dia. Depois você acompanha isso como meta no app.',
     ferramenta: 'calculadora',
+    curta: { recurso: 'Calculadora e metas', texto: 'Mostram quanto separar por mês e se você está cumprindo.' },
   },
   {
     titulo: 'Como você paga a fatura do cartão de crédito?',
@@ -73,6 +79,7 @@ export const PERGUNTAS: Pergunta[] = [
     dica: 'Rotativo e parcelamento da fatura estão entre os juros mais altos que existem. Antes de novas compras parceladas, a prioridade é conseguir pagar a fatura inteira.',
     solucao: 'No painel você acompanha as compras e parcelas no mês da fatura e recebe um lembrete no WhatsApp antes de vencer.',
     ferramenta: 'painel',
+    curta: { recurso: 'Controle do cartão', texto: 'Reúne fatura e parcelas, com lembrete antes de vencer.' },
   },
   {
     titulo: 'Você planeja o que fazer com o 13º e as férias?',
@@ -84,6 +91,7 @@ export const PERGUNTAS: Pergunta[] = [
     dica: 'Decida antes de o dinheiro cair: quanto vai para dívidas, quanto para a reserva e quanto para aproveitar. Dinheiro extra sem destino some rápido.',
     solucao: 'A calculadora divide o que você recebe entre contas obrigatórias, gastos variáveis e reserva, antes de o dinheiro cair na conta.',
     ferramenta: 'calculadora',
+    curta: { recurso: 'Calculadora da renda', texto: 'Divide o dinheiro extra antes de ele cair na conta.' },
   },
 ];
 
@@ -105,6 +113,8 @@ export type Resultado = {
   solucao: string;
   ferramenta: FerramentaId;
   outrasDicas: string[];
+  /* os outros pontos fracos da pessoa, cada um com o recurso do app que ajuda (até 3) */
+  tambem: { problema: string; recurso: string; texto: string; soAnual?: boolean }[];
 };
 
 export function calcular(respostas: number[]): Resultado {
@@ -126,6 +136,7 @@ export function calcular(respostas: number[]): Resultado {
       solucao: 'Você manda o gasto pelo WhatsApp e o assistente registra tudo no painel. O controle continua, sem planilha para preencher.',
       ferramenta: 'whatsapp',
       outrasDicas: [],
+      tambem: [],
     };
   }
   const p = PERGUNTAS[pior.i];
@@ -136,6 +147,10 @@ export function calcular(respostas: number[]): Resultado {
     solucao: p.solucao,
     ferramenta: p.ferramenta,
     outrasDicas: pontosFracos.slice(1, 3).map((x) => PERGUNTAS[x.i].dica),
+    tambem: pontosFracos.slice(1, 4).map((x) => ({
+      problema: PERGUNTAS[x.i].opcoes[x.r].problema ?? PERGUNTAS[x.i].titulo,
+      ...PERGUNTAS[x.i].curta,
+    })),
   };
 }
 
@@ -179,5 +194,40 @@ export const FERRAMENTAS: Ferramenta[] = [
     texto: 'Vai além destas 6 perguntas: usa os seus números, mostra se a renda está no Ideal, Aceitável ou Crítico e monta um plano do que reduzir ou cortar.',
     soAnual: true,
     print: { src: '/prints/diagnostico.png', alt: 'Diagnóstico do app com a classificação Ideal e as despesas do mês', altura: 600, posicao: '50% 0%' },
+  },
+];
+
+/* Tudo o que o app entrega, em três grupos. "extras" sem selo vêm em todos os planos.
+   Conferido em 25/12/2026: telas do app (metas, futuros, cartão, relatórios, saldo previsto, calculadora),
+   planos_sistema e fluxos ativos do n8n (10 lembretes, 12 alerta de meta, resumos semanal e mensal). */
+export type Extra = { icone: 'meta' | 'lembrete' | 'resumo' | 'cartao' | 'simular' | 'previsto' | 'relatorio' | 'investir'; nome: string; texto: string };
+
+export const GRUPOS: { titulo: string; ferramentas: FerramentaId[]; extras: Extra[]; alerta?: boolean }[] = [
+  {
+    titulo: 'No seu WhatsApp',
+    ferramentas: ['whatsapp'],
+    alerta: true,
+    extras: [
+      { icone: 'meta', nome: 'Metas com aviso', texto: 'Defina quanto quer gastar. O assistente avisa quando você chega a 70%, 80%, 90% e 100% do limite.' },
+      { icone: 'lembrete', nome: 'Lembrete de contas', texto: 'Cadastre contas e parcelas e receba o aviso antes de vencer.' },
+      { icone: 'resumo', nome: 'Resumo da semana e do mês', texto: 'Quanto entrou, quanto saiu e onde você mais gastou, sem precisar abrir o app.' },
+    ],
+  },
+  {
+    titulo: 'No painel',
+    ferramentas: ['painel'],
+    extras: [
+      { icone: 'cartao', nome: 'Cartões de crédito', texto: 'Limite, faturas e parcelas de cada cartão em um só lugar.' },
+      { icone: 'simular', nome: 'À vista ou parcelado?', texto: 'Simule a compra antes de passar o cartão e veja o que compensa.' },
+      { icone: 'previsto', nome: 'Saldo previsto', texto: 'Veja quanto deve sobrar nos próximos 12 meses, com o que já está cadastrado.' },
+      { icone: 'relatorio', nome: 'Relatórios em PDF', texto: 'Entradas, saídas e categorias do período, prontas para guardar.' },
+    ],
+  },
+  {
+    titulo: 'Para planejar',
+    ferramentas: ['calculadora', 'simuladores', 'diagnostico'],
+    extras: [
+      { icone: 'investir', nome: 'Calculadoras de investimento', texto: 'Simule juros compostos e renda fixa e crie uma meta para acompanhar mês a mês.' },
+    ],
   },
 ];

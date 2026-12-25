@@ -91,10 +91,10 @@ const AlertaExemplo: React.FC = () => (
     <div className="w-fit max-w-[90%] rounded-lg rounded-tl-none bg-white px-3 py-2 shadow-sm">
       ⚠️ <b>Alerta de meta: Mercado do mês</b>
       <span className="mt-2 block">
-        Carlos, você já usou <b>86%</b> do limite deste mês: R$ 1.204,30 de R$ 1.400,00.
+        Carlos, você já usou <b>86%</b> do limite deste mês: R$ 1.204,30 de R$ 1.400,00.
       </span>
       <span className="mt-2 block">
-        Ainda restam <b>R$ 195,70</b>. 💡
+        Ainda restam <b>R$ 195,70</b>. 💡
       </span>
     </div>
   </div>
@@ -185,7 +185,7 @@ export const EtapaApp: React.FC<{ r: Resultado; avancar: () => void; voltar: () 
       <h2 className="mt-1 font-display text-[1.7rem] font-bold leading-tight text-white text-balance">
         Um controle financeiro completo, feito para servidor
       </h2>
-      <p className="mt-2 text-slate-300">Veja tudo o que você passa a ter. As telas são do app, com valores de exemplo.</p>
+      <p className="mt-2 text-slate-300">Veja o que ele faz por você. As telas são do app, com valores de exemplo.</p>
       <div className="mt-6">
         <CartaoFerramenta f={principal} principal />
       </div>

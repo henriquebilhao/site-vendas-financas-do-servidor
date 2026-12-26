@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import { LINKS } from '../landing/data';
 import { visitaAtual } from '../landing/rastreio';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../landing/supabase-publico';
+import { celularValido, digitosCelular, mascaraCelular } from './celular';
 import { EtapaApp, EtapaPlanos, EtapaResultado } from './Etapas';
 import { PERGUNTAS, calcular } from './conteudo';
 
@@ -32,14 +33,6 @@ const novoEventId = () =>
     : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 
 const cookie = (nome: string) => document.cookie.match(new RegExp(`(?:^|; )${nome}=([^;]*)`))?.[1] ?? '';
-
-function mascaraCelular(v: string) {
-  const d = v.replace(/\D/g, '').slice(0, 11);
-  if (d.length <= 2) return d.length ? `(${d}` : '';
-  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
-  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
-  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
-}
 
 function Topo() {
   return (
@@ -82,8 +75,8 @@ export default function Diagnostico() {
     if (PREVIA) return setEtapa('resultado');
     setErro('');
     if (nome.trim().length < 2) return setErro('Digite seu nome.');
-    const digitos = celular.replace(/\D/g, '');
-    if (digitos.length < 10 || digitos.length > 11) return setErro('Digite o WhatsApp com DDD, por exemplo (61) 99999-9999.');
+    const digitos = digitosCelular(celular);
+    if (!celularValido(digitos)) return setErro('Digite o WhatsApp com DDD, por exemplo (61) 99999-9999.');
     if (!aceito) return setErro('Para ver o resultado, marque a caixa de consentimento.');
 
     const q = new URLSearchParams(window.location.search);

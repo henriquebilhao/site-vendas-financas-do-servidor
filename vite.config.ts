@@ -11,6 +11,9 @@ export default defineConfig(() => {
         // Duas páginas: a de vendas e a de obrigado (/obrigado) usada pela Hotmart
         input: {
           main: path.resolve(import.meta.dirname, 'index.html'),
+          previa_antes: path.resolve(import.meta.dirname, 'previa/antes/index.html'),
+          previa_depois: path.resolve(import.meta.dirname, 'previa/depois/index.html'),
+          previa_moldura: path.resolve(import.meta.dirname, 'previa/moldura/index.html'),
           obrigado: path.resolve(import.meta.dirname, 'obrigado/index.html'),
           // Painel /admin (origem das visitas): não indexado, sem Pixel, exige login de admin
           admin: path.resolve(import.meta.dirname, 'admin/2026/index.html'),

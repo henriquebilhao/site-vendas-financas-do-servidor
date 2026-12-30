@@ -1,0 +1,8 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="robots" content="noindex"/><title>Moldura</title>
+<style>body{margin:0;background:#e5e7eb;font:600 15px system-ui;color:#111;display:flex;gap:24px;padding:12px}figure{margin:0}figcaption{margin:0 0 8px;font-size:18px}iframe{border:0;display:block;border-radius:18px}</style></head>
+<body><script>
+const q=new URLSearchParams(location.search),w=q.get('w')||390,h=q.get('h')||720;
+(q.get('v')||'antes,depois').split(',').forEach(v=>{const f=document.createElement('figure');
+if(!q.has('limpo'))f.innerHTML='<figcaption>'+(v==='antes'?'Hoje':'Sugestão')+'</figcaption>';
+const i=document.createElement('iframe');i.title=v;i.width=w;i.height=h;i.src='/previa/'+(v==='antes'?'antes':'depois')+'/';f.append(i);document.body.append(f)});
+</script></body></html>

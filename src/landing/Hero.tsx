@@ -236,7 +236,7 @@ const MetaDoSalario: React.FC = () => (
     </div>
     <div className="mt-2 flex items-baseline justify-between gap-3 text-[13px]">
       <span className="text-slate-300">R$ 4.000 para as contas do mês</span>
-      <span className="shrink-0 font-bold text-amber-300">R$ 1.000 é seu</span>
+      <span className="shrink-0 font-bold text-amber-300">R$ 1.000 de sobra</span>
     </div>
   </div>
 );
@@ -260,7 +260,7 @@ export const Hero: React.FC = () => (
             Sua meta do mês:
             <br /> fazer sobrar
           </span>{' '}
-          <span className="mt-1 block whitespace-nowrap bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-500 bg-clip-text pb-1 text-[clamp(2.4rem,12vw,3.4rem)] leading-[1.08] text-transparent sm:text-7xl lg:text-[4.6rem] xl:text-[5.2rem]">
+          <span className="mt-1 block whitespace-nowrap bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-500 bg-clip-text pb-1 text-[clamp(2.6rem,14.5vw,3.75rem)] leading-[1.08] text-transparent sm:text-7xl lg:text-[4.9rem] xl:text-[6rem]">
             20% do salário
           </span>
         </h1>
@@ -275,7 +275,7 @@ export const Hero: React.FC = () => (
           className="mt-5 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:justify-center lg:justify-start"
         >
           <a href="#planos" data-proxima className="btn-gold rounded-full px-7 py-4 text-[16px]">
-            Quero fazer sobrar <ArrowRight className="h-5 w-5" />
+            Quero fazer meu salário sobrar <ArrowRight className="h-5 w-5" />
           </a>
           {/* era "Testar 7 dias grátis" (WhatsApp); sem teste grátis desde 24/12/2026, desce direto aos planos */}
           <a

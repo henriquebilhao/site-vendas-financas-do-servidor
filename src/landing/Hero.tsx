@@ -4,7 +4,7 @@ import { ArrowRight, Lock, Menu, MessageCircle, ShieldCheck, X } from 'lucide-re
 import { LogoFS } from '../components/LogoFS';
 import { CUPOM, LANCAMENTO_FIM, LINKS } from './data';
 import { AudioBubble, Bubble, DateChip, EncryptionNotice, PdfBubble, PhoneFrame, PhotoBubble, TypingBubble } from './ui';
-import { WaText, msgAlertaMeta, msgTransacao } from './Respostas';
+import { WaText, msgAlertaMeta, msgMetaBatida, msgTransacao } from './Respostas';
 
 /* ---------- Faixa do topo: oferta de lançamento com cronômetro ---------- */
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -174,11 +174,13 @@ const SCRIPT: Step[] = [
   { node: (k) => <Bubble key={k} from="me" time="20:12">recebi 960 de renda extra</Bubble> },
   botMsg('20:12', msgTransacao(1037, 'Renda extra', '960,00', 'in', 'Renda extra')),
   botMsg('23:10', msgAlertaMeta('Mercado do mês', 86, '1.204,30', '1.400,00', '195,70')),
+  botMsg('23:12', msgMetaBatida('Guardar 20% do salário', '1.012,00', '1.000,00')),
 ];
 
 const HeroChat: React.FC = () => {
   // n = quantas mensagens já foram enviadas (cresce sem parar; o roteiro se repete)
-  const [n, setN] = useState(0);
+  // começa com o primeiro gasto já registrado, para o celular não aparecer vazio
+  const [n, setN] = useState(2);
   const [typing, setTyping] = useState(false);
 
   useEffect(() => {
@@ -192,7 +194,7 @@ const HeroChat: React.FC = () => {
       }, 1300);
     } else {
       const fimDoRoteiro = n > 0 && n % SCRIPT.length === 0;
-      t = setTimeout(() => setN((c) => c + 1), n === 0 ? 600 : fimDoRoteiro ? 3800 : 2800);
+      t = setTimeout(() => setN((c) => c + 1), fimDoRoteiro ? 3800 : 2800);
     }
     return () => clearTimeout(t);
   }, [n]);
@@ -219,35 +221,61 @@ const HeroChat: React.FC = () => {
   );
 };
 
+/* ---------- Exemplo da meta: o salário dividido em 80% para o mês e 20% de sobra ----------
+   É só uma conta de exemplo, por isso o rótulo "Exemplo". Não é resultado prometido. */
+const MetaDoSalario: React.FC = () => (
+  <div className="mx-auto mt-5 max-w-md rounded-2xl border border-white/10 bg-navy-950/60 px-4 py-3.5 text-left sm:mt-7 lg:mx-0">
+    <p className="text-[13px] text-slate-300">
+      Exemplo: salário de <b className="font-semibold text-white">R$ 5.000</b>
+    </p>
+    <div className="mt-2 flex h-9 gap-1" aria-hidden>
+      <div className="flex w-4/5 items-center rounded-l-xl rounded-r-md bg-navy-600 px-3 text-[13px] font-semibold text-slate-200">80%</div>
+      <div className="flex w-1/5 items-center justify-center rounded-l-md rounded-r-xl bg-gradient-to-r from-amber-300 to-amber-500 text-[15px] font-extrabold text-slate-950 shadow-[0_0_24px_-2px_rgba(251,191,36,0.6)]">
+        20%
+      </div>
+    </div>
+    <div className="mt-2 flex items-baseline justify-between gap-3 text-[13px]">
+      <span className="text-slate-300">R$ 4.000 para as contas do mês</span>
+      <span className="shrink-0 font-bold text-amber-300">R$ 1.000 é seu</span>
+    </div>
+  </div>
+);
+
 /* ---------- Hero ---------- */
 export const Hero: React.FC = () => (
-  <section className="relative overflow-hidden bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 pb-20 pt-12 sm:pt-16 lg:pb-28">
+  <section className="relative overflow-hidden bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 pb-20 pt-6 sm:pt-14 lg:pb-28">
     <div className="hero-grid pointer-events-none absolute inset-0" />
     <div className="pointer-events-none absolute -top-40 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-blue-700/25 blur-[140px]" />
     <div className="pointer-events-none absolute right-0 top-1/3 h-[380px] w-[380px] rounded-full bg-amber-500/10 blur-[120px]" />
 
     <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
       <div className="text-center lg:text-left">
-        {/* sem animação de entrada: o texto do topo aparece na hora (o mesmo bloco está em index.html) */}
-        <h1
-          className="font-display text-[2.5rem] font-bold leading-[1.05] tracking-tight text-white text-balance sm:text-6xl lg:text-[4.2rem]"
-        >
-          Seu salário organizado começa numa{' '}
-          <span className="bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-500 bg-clip-text text-transparent">mensagem.</span>
+        {/* sem animação de entrada: o texto do topo aparece na hora (o mesmo bloco está em index.html).
+            O título fala em meta, não em resultado garantido: ninguém pode prometer que vai sobrar. */}
+        <p className="inline-flex rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-[12px] font-semibold text-amber-200 sm:text-[14px]">
+          Controle financeiro completo para servidor
+        </p>
+        <h1 className="font-display mt-4 font-bold tracking-tight text-white">
+          <span className="block text-[2.1rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem]">
+            Sua meta do mês:
+            <br /> fazer sobrar
+          </span>{' '}
+          <span className="mt-1 block whitespace-nowrap bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-500 bg-clip-text pb-1 text-[clamp(2.4rem,12vw,3.4rem)] leading-[1.08] text-transparent sm:text-7xl lg:text-[4.6rem] xl:text-[5.2rem]">
+            20% do salário
+          </span>
         </h1>
 
-        <p
-          className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-300 lg:mx-0"
-        >
-          Mande um texto, um áudio, a foto da nota fiscal ou um PDF no WhatsApp. O assistente registra cada gasto e cada extra, e você
-          sabe quanto sobra, mesmo na correria do dia a dia.
+        <p className="mx-auto mt-3 max-w-xl text-[17px] leading-relaxed text-slate-300 sm:mt-5 sm:text-lg lg:mx-0">
+          Mande seus gastos pelo WhatsApp. O app mostra para onde o dinheiro está indo e quanto ainda sobra, antes de o mês acabar.
         </p>
 
+        <MetaDoSalario />
+
         <div
-          className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center lg:justify-start"
+          className="mt-5 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:justify-center lg:justify-start"
         >
           <a href="#planos" data-proxima className="btn-gold rounded-full px-7 py-4 text-[16px]">
-            Quero meu assistente <ArrowRight className="h-5 w-5" />
+            Quero fazer sobrar <ArrowRight className="h-5 w-5" />
           </a>
           {/* era "Testar 7 dias grátis" (WhatsApp); sem teste grátis desde 24/12/2026, desce direto aos planos */}
           <a
@@ -275,8 +303,12 @@ export const Hero: React.FC = () => (
         <HeroChat />
         {/* cartões flutuantes */}
         <div className="float-slow absolute -left-24 top-20 z-10 hidden rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-3 shadow-xl backdrop-blur xl:block">
-          <p className="text-[11px] text-slate-400">Saldo livre do mês</p>
-          <p className="font-display text-xl font-bold text-emerald-400">R$ 3.214,70</p>
+          <p className="text-[11px] text-slate-400">Meta de economia</p>
+          <p className="font-display text-xl font-bold text-emerald-400">R$ 820,00</p>
+          <div className="mt-1.5 h-1.5 w-32 overflow-hidden rounded-full bg-white/10">
+            <div className="h-full w-[82%] rounded-full bg-emerald-400" />
+          </div>
+          <p className="mt-1 text-[11px] text-slate-400">82% de R$ 1.000,00</p>
         </div>
         <div className="float-slower absolute -right-20 top-52 z-10 hidden rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-3 shadow-xl backdrop-blur xl:block">
           <p className="text-[11px] text-slate-400">Renda extra</p>

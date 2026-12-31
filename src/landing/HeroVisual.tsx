@@ -38,7 +38,7 @@ export const HeroVisual: React.FC = () => (
     />
     <Moeda tam={24} giro={14} lugar="float-slower left-[14.4%] top-[8.3%]" />
     <Moeda tam={40} giro={-16} lugar="float-slow left-[2%] top-[21%] lg:left-[5.6%] lg:top-[37.8%]" />
-    <Moeda tam={30} giro={16} lugar="float-slow left-[91.3%] top-[62.8%] max-lg:left-[90.5%]" />
+    <Moeda tam={30} giro={16} lugar="float-slow left-[91%] top-[62.8%]" />
     {/* no celular a parte de baixo some aos poucos, atrás do botão */}
     <img
       src="/hero/servidor-1240.webp"

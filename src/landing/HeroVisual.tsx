@@ -100,7 +100,7 @@ export const HeroVisual: React.FC = () => (
         initial={{ opacity: 0, y: 18, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.45, delay: 0.5, ease: 'easeOut' }}
-        className="absolute flex items-start bg-white shadow-[0_18px_30px_-8px_rgba(0,0,0,0.6)]"
+        className="absolute flex items-start bg-white shadow-[0_10px_18px_-10px_rgba(0,0,0,0.6)]"
         style={{ left: u(22), top: u(222), width: u(332), borderRadius: u(16), padding: `${u(9)} ${u(12)} ${u(10)}`, gap: u(10) }}
       >
         <span className="flex shrink-0 items-center justify-center rounded-full bg-[#25d366]" style={{ width: u(34), height: u(34) }}>
@@ -116,6 +116,6 @@ export const HeroVisual: React.FC = () => (
         </div>
       </motion.div>
     </div>
-    <p className="mt-1.5 text-[12px] text-slate-300">Valores de exemplo, com salário de R$ 5.000</p>
+    <p className="relative mt-1.5 text-[12px] text-slate-200">Valores de exemplo, com salário de R$ 5.000</p>
   </div>
 );

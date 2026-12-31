@@ -161,7 +161,7 @@ export const Hero: React.FC = () => (
       />
     </div>
 
-    <div className="relative mx-auto grid max-w-7xl px-4 sm:px-6 lg:min-h-[640px] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:grid-rows-[1fr_1fr]">
+    <div className="relative mx-auto grid max-w-7xl px-4 sm:px-6 lg:min-h-[640px] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:grid-rows-[auto_1fr] xl:grid-rows-[1fr_1fr]">
       <div className="relative z-10 text-center lg:self-end lg:pt-12 lg:text-left">
         {/* sem animação de entrada: o título aparece na hora (o mesmo bloco está em index.html).
             Título e texto escritos pelo Henrique em 31/12/2026. */}

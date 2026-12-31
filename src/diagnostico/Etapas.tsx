@@ -26,8 +26,8 @@ export const EtapaResultado: React.FC<{ r: Resultado; avancar: () => void }> = (
     <div className="card flex items-center gap-5 p-5">
       <div className="shrink-0 text-center">
         <div className="text-xs text-slate-400">Sua nota</div>
-        <div className={`font-display text-5xl font-bold leading-none tabular-nums ${NIVEIS[r.nivel].cor}`}>{r.nota}</div>
-        <div className="mt-1 text-xs text-slate-400">de 100</div>
+        <div className={`font-display text-5xl font-bold leading-none tabular-nums ${NIVEIS[r.nivel].cor}`}>{r.notaDez}</div>
+        <div className="mt-1 text-xs text-slate-400">de 10</div>
       </div>
       <h2 className="font-display text-xl font-bold leading-snug text-white">{NIVEIS[r.nivel].titulo}</h2>
     </div>

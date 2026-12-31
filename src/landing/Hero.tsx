@@ -186,7 +186,7 @@ export const Hero: React.FC = () => (
       {/* no celular o botão vem logo depois do desenho, para caber na primeira tela */}
       <div className="relative z-10 mx-auto -mt-[34px] flex w-full max-w-md flex-col gap-3 text-center lg:mx-0 lg:mt-5 lg:max-w-[440px] lg:flex-row lg:flex-wrap lg:self-start lg:pb-12 lg:text-left xl:max-w-[600px]">
         <p className="order-2 mt-1 text-[16px] leading-relaxed text-slate-200 lg:order-1 lg:mb-3 lg:mt-0 lg:basis-full lg:pr-10 lg:text-[17px] xl:text-[18px]">
-          Para investir, quitar dívidas ou viajar sem culpa: você manda texto, áudio ou foto da nota, e o assistente faz todo o controle dos seus gastos por você.
+          Para investir, quitar dívidas ou viajar sem culpa: você manda texto, áudio, foto da nota ou PDF, e o assistente faz todo o controle dos seus gastos por você.
         </p>
         <a href="#planos" data-proxima className="btn-gold order-1 rounded-full px-7 py-4 text-[17px] lg:order-2">
           Quero montar minha meta <ArrowRight className="h-5 w-5" />

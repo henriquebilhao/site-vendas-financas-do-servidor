@@ -29,7 +29,8 @@
       fbq('init', '2111306882932626');
       fbq('track', 'PageView');
       fbq('track', 'ViewContent', { content_name: 'diagnostico' });
-      // Clique na Hotmart (etapa dos planos) = InitiateCheckout, igual à página principal
+      // Desde 31/12/2026 esta página não tem link da Hotmart (o fim leva à página de vendas, que dispara o
+      // InitiateCheckout). Fica só por segurança, caso um link da Hotmart volte para cá.
       document.addEventListener('click', function (ev) {
         var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
         if (a && (a.getAttribute('href') || '').indexOf('pay.hotmart.com') !== -1) {

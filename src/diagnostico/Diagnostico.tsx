@@ -1,6 +1,7 @@
 /* Página /diagnostico: destino dos anúncios do Meta (captação de leads e venda).
    Fluxo (pedido do Henrique, 24/12/2026): 6 perguntas -> formulário (nome, WhatsApp, e-mail opcional,
-   consentimento) -> resultado com a nota e o problema que mais pesa -> um pouco do app -> planos (Hotmart).
+   consentimento) -> resultado com a nota e o problema que mais pesa -> um pouco do app -> página de vendas
+   (desde 31/12/2026; de lá a pessoa vai ao checkout da Hotmart).
    O lead já fica salvo no formulário, mesmo que a pessoa saia nas etapas seguintes.
    Sem campo escondido contra robôs: o preenchimento automático do celular escrevia nele e a função
    descartava a pessoa sem avisar (5 de 8 envios em 25/12/2026). Não recolocar.
@@ -13,7 +14,7 @@ import { LINKS } from '../landing/data';
 import { visitaAtual } from '../landing/rastreio';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from '../landing/supabase-publico';
 import { celularValido, digitosCelular, mascaraCelular } from './celular';
-import { EtapaApp, EtapaPlanos, EtapaResultado } from './Etapas';
+import { EtapaApp, EtapaResultado } from './Etapas';
 import { PERGUNTAS, calcular } from './conteudo';
 
 declare global {
@@ -44,7 +45,7 @@ function Topo() {
 }
 
 export default function Diagnostico() {
-  const [etapa, setEtapa] = useState<'perguntas' | 'contato' | 'resultado' | 'app' | 'planos'>('perguntas');
+  const [etapa, setEtapa] = useState<'perguntas' | 'contato' | 'resultado' | 'app'>('perguntas');
   const [atual, setAtual] = useState(0);
   const [respostas, setRespostas] = useState<number[]>([]);
   const [nome, setNome] = useState('');
@@ -238,9 +239,8 @@ export default function Diagnostico() {
 
         {etapa === 'resultado' && resultado && <EtapaResultado r={resultado} avancar={() => setEtapa('app')} />}
         {etapa === 'app' && resultado && (
-          <EtapaApp r={resultado} avancar={() => setEtapa('planos')} voltar={() => setEtapa('resultado')} />
+          <EtapaApp r={resultado} voltar={() => setEtapa('resultado')} />
         )}
-        {etapa === 'planos' && <EtapaPlanos voltar={() => setEtapa('app')} />}
       </main>
       {/* na etapa do app há um botão fixo embaixo: sobra espaço para ele não cobrir o rodapé */}
       <footer className={`border-t border-white/5 px-4 pt-6 text-center text-xs text-slate-500 ${etapa === 'app' ? 'pb-32' : 'pb-6'}`}>

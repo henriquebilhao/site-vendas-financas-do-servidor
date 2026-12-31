@@ -1,7 +1,7 @@
-/* Etapas depois do formulário: resultado -> um pouco do app -> planos (cada um no seu checkout da Hotmart). */
+/* Etapas depois do formulário: resultado -> um pouco do app -> página de vendas (que leva ao checkout da Hotmart).
+   Pedido do Henrique (31/12/2026): depois do questionário a pessoa cai na página de vendas, não direto no checkout. */
 import React from 'react';
 import { BarChart3, Bell, Calculator, CreditCard, FileText, LineChart, Target, TrendingUp } from 'lucide-react';
-import { ANUAL_12X, LINKS, PRECOS, brl } from '../landing/data';
 import { FERRAMENTAS, GRUPOS, NIVEIS, type Extra, type Ferramenta, type Resultado } from './conteudo';
 
 const Voltar: React.FC<{ onClick: () => void }> = ({ onClick }) => (
@@ -177,7 +177,7 @@ const CartaoFerramenta: React.FC<{ f: Ferramenta; principal: boolean }> = ({ f, 
   </div>
 );
 
-export const EtapaApp: React.FC<{ r: Resultado; avancar: () => void; voltar: () => void }> = ({ r, avancar, voltar }) => {
+export const EtapaApp: React.FC<{ r: Resultado; voltar: () => void }> = ({ r, voltar }) => {
   const principal = FERRAMENTAS.find((f) => f.id === r.ferramenta)!;
   return (
     <section>
@@ -203,120 +203,22 @@ export const EtapaApp: React.FC<{ r: Resultado; avancar: () => void; voltar: () 
       ))}
       {/* botão sempre à mão no celular */}
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-white/10 bg-navy-950 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <button onClick={avancar} className="btn-gold mx-auto flex w-full max-w-xl rounded-xl py-4 text-lg">
-          Ver os planos
-        </button>
+        <a href={linkPaginaVendas()} className="btn-gold mx-auto flex w-full max-w-xl rounded-xl py-4 text-lg">
+          Conhecer o app e os planos
+        </a>
       </div>
     </section>
   );
 };
 
-/* ---------- 3. Planos: Mensal, Trimestral e Anual ---------- */
+/* ---------- 3. Página de vendas ---------- */
 
-/* LINKS já leva a origem (sck); o src=diagnostico aparece no relatório da Hotmart.
-   O clique em pay.hotmart.com dispara o InitiateCheckout (diagnostico/index.html). */
-const comSrc = (link: string) => {
-  const url = new URL(link);
+/* Leva os mesmos parâmetros da chegada (utm_*, fbclid) e marca src=diagnostico.
+   A página de vendas repassa o src e a origem (sck) para o link da Hotmart, e o
+   InitiateCheckout dispara lá, no clique da Hotmart (index.html), uma vez só. */
+export const linkPaginaVendas = (): string => {
+  const url = new URL('/', window.location.origin);
+  new URLSearchParams(window.location.search).forEach((valor, chave) => url.searchParams.set(chave, valor));
   url.searchParams.set('src', 'diagnostico');
   return url.toString();
 };
-
-const PLANOS = [
-  {
-    nome: 'Mensal',
-    chamada: 'Quer experimentar só um mês? Comece por aqui.',
-    preco: PRECOS.mensalSem,
-    periodo: 'por mês',
-    detalhe: 'Cancele quando quiser.',
-    extras: [] as string[],
-    botao: 'Assinar o Mensal',
-    link: comSrc(LINKS.mensalSem),
-  },
-  {
-    nome: 'Trimestral',
-    chamada: 'Três meses para criar o hábito.',
-    preco: PRECOS.trimestralSem,
-    periodo: 'a cada 3 meses',
-    detalhe: `Dá R$ ${brl(PRECOS.trimestralSem / 3)} por mês.`,
-    extras: [] as string[],
-    botao: 'Assinar o Trimestral',
-    link: comSrc(LINKS.trimestralSem),
-  },
-  {
-    nome: 'Anual VIP',
-    chamada: 'O ano inteiro, com todas as ferramentas.',
-    preco: PRECOS.anual,
-    periodo: 'à vista, por 12 meses',
-    detalhe: `Ou 12x de R$ ${brl(ANUAL_12X.normal)} no cartão, com acréscimo.`,
-    extras: [
-      'Simuladores de crédito e amortização',
-      'Diagnóstico financeiro completo',
-      'Dependente incluso, sem custo extra',
-      'Comunidade VIP e encontro mensal ao vivo',
-    ],
-    botao: 'Assinar o Anual',
-    link: comSrc(LINKS.anual),
-  },
-];
-
-const Itens: React.FC<{ itens: string[] }> = ({ itens }) => (
-  <ul className="space-y-1.5 text-[15px] leading-snug text-slate-200">
-    {itens.map((t) => (
-      <li key={t} className="flex gap-2.5">
-        <span aria-hidden className="text-emerald-400">✓</span>
-        <span>{t}</span>
-      </li>
-    ))}
-  </ul>
-);
-
-export const EtapaPlanos: React.FC<{ voltar: () => void }> = ({ voltar }) => (
-  <section>
-    <Voltar onClick={voltar} />
-    <h2 className="mt-1 font-display text-[1.7rem] font-bold leading-tight text-white">Escolha como quer começar</h2>
-    <div className="mt-4">
-      <p className="mb-2 text-sm font-semibold text-slate-400">Todos os planos têm</p>
-      <Itens
-        itens={[
-          'Registros ilimitados pelo WhatsApp',
-          'Painel, saldo previsto e relatórios em PDF',
-          'Metas, lembretes de contas e resumo semanal',
-          'Cartões, faturas e parcelas',
-          'Calculadoras de renda e de investimento',
-        ]}
-      />
-    </div>
-
-    <ul className="mt-6 space-y-4">
-      {PLANOS.map((p) => (
-        <li key={p.nome} className="card p-5">
-          <h3 className="font-display text-xl font-bold text-white">{p.nome}</h3>
-          <p className="mt-0.5 text-[15px] text-slate-300">{p.chamada}</p>
-          <p className="mt-3 flex flex-wrap items-baseline gap-x-2">
-            <span className="font-display whitespace-nowrap text-3xl font-bold tabular-nums text-white">R$ {brl(p.preco)}</span>
-            <span className="text-[15px] text-slate-300">{p.periodo}</span>
-          </p>
-          <p className="mt-1 text-sm text-slate-400">{p.detalhe}</p>
-          {p.extras.length > 0 && (
-            <div className="mt-4 border-t border-white/10 pt-4">
-              <p className="mb-2 text-sm font-semibold text-amber-300">Só o Anual tem</p>
-              <Itens itens={p.extras} />
-            </div>
-          )}
-          <a href={p.link} className="btn-gold mt-4 w-full rounded-xl py-3.5 text-base">
-            {p.botao}
-          </a>
-        </li>
-      ))}
-    </ul>
-
-    <p className="mt-5 text-center text-sm leading-relaxed text-slate-300">
-      Pagamento seguro pela Hotmart. Garantia de 7 dias: se não for para você, peça o reembolso.
-    </p>
-    <p className="mt-3 text-center text-sm">
-      <a href={`/${window.location.search}#planos`} className="inline-block py-2 text-amber-300 underline underline-offset-2">
-        Ver planos com dependente
-      </a>
-    </p>
-  </section>
-);

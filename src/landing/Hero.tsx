@@ -149,16 +149,17 @@ export const StickyCta: React.FC = () => {
 /* ---------- Hero ---------- */
 export const Hero: React.FC = () => (
   <section className="relative overflow-hidden bg-gradient-to-b from-[#1a3f9c] via-navy-800 to-navy-950 pb-14 pt-4 sm:pt-12 lg:pb-0 lg:pt-0">
-    {/* raios de luz saindo de trás do desenho */}
-    <div
-      className="pointer-events-none absolute inset-0 [--x:50%] [--y:300px] lg:[--x:73%] lg:[--y:50%]"
-      style={{
-        background: 'repeating-conic-gradient(from 5deg at var(--x) var(--y), rgba(147,197,253,0.3) 0deg 11.25deg, transparent 11.25deg 22.5deg)',
-        maskImage: 'radial-gradient(circle at var(--x) var(--y), #000, rgba(0,0,0,0.12) 75%)',
-        WebkitMaskImage: 'radial-gradient(circle at var(--x) var(--y), #000, rgba(0,0,0,0.12) 75%)',
-      }}
-      aria-hidden
-    />
+    {/* raios de luz girando atrás do desenho (o desenho repete a cada 22,5 graus, então a volta não dá salto) */}
+    <div className="pointer-events-none absolute left-1/2 top-[300px] h-0 w-0 [--fim:80%] lg:left-[73%] lg:top-1/2 lg:[--fim:58%]" aria-hidden>
+      <div
+        className="hero-raios absolute -left-[max(600px,100vw)] -top-[max(600px,100vw)] h-[max(1200px,200vw)] w-[max(1200px,200vw)]"
+        style={{
+          background: 'repeating-conic-gradient(from 5deg, rgba(147,197,253,0.3) 0deg 11.25deg, transparent 11.25deg 22.5deg)',
+          maskImage: 'radial-gradient(circle closest-side, #000, rgba(0,0,0,0.12) var(--fim))',
+          WebkitMaskImage: 'radial-gradient(circle closest-side, #000, rgba(0,0,0,0.12) var(--fim))',
+        }}
+      />
+    </div>
 
     <div className="relative mx-auto grid max-w-7xl px-4 sm:px-6 lg:min-h-[640px] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:grid-rows-[1fr_1fr]">
       <div className="relative z-10 text-center lg:self-end lg:pt-12 lg:text-left">

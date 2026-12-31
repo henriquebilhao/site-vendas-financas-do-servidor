@@ -106,7 +106,10 @@ export const NIVEIS: Record<Nivel, { titulo: string; cor: string }> = {
 };
 
 export type Resultado = {
+  /* 0 a 100: é o que vai para o banco (site_leads.diagnostico.nota), igual aos contatos antigos */
   nota: number;
+  /* 1 a 10: o que a pessoa vê (pedido do Henrique, 31/12/2026) */
+  notaDez: number;
   nivel: Nivel;
   /* null = respondeu o melhor em tudo */
   problema: { texto: string; dica: string } | null;
@@ -122,6 +125,8 @@ export function calcular(respostas: number[]): Resultado {
   const soma = respostas.reduce((s, r, i) => s + PERGUNTAS[i].opcoes[r].pontos, 0);
   const nota = Math.round((soma / max) * 100);
   const nivel: Nivel = nota >= 75 ? 'organizado' : nota >= 45 ? 'atencao' : 'alerta';
+  // 0-44 vira 1 a 4, 45-74 vira 5 a 7, 75-100 vira 8 a 10: cada nota de 1 a 10 fica num nível só
+  const notaDez = Math.max(1, Math.round(nota / 10));
   const pontosFracos = respostas
     .map((r, i) => ({ i, r, falta: 3 - PERGUNTAS[i].opcoes[r].pontos }))
     .filter((x) => x.falta > 0)
@@ -131,6 +136,7 @@ export function calcular(respostas: number[]): Resultado {
   if (!pior) {
     return {
       nota,
+      notaDez,
       nivel,
       problema: null,
       solucao: 'Você manda o gasto pelo WhatsApp e o assistente registra tudo no painel. O controle continua, sem planilha para preencher.',
@@ -142,6 +148,7 @@ export function calcular(respostas: number[]): Resultado {
   const p = PERGUNTAS[pior.i];
   return {
     nota,
+    notaDez,
     nivel,
     problema: { texto: p.opcoes[pior.r].problema ?? p.titulo, dica: p.dica },
     solucao: p.solucao,

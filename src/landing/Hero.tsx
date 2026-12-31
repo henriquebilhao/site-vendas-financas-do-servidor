@@ -163,18 +163,18 @@ export const Hero: React.FC = () => (
     <div className="relative mx-auto grid max-w-7xl px-4 sm:px-6 lg:min-h-[640px] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:grid-rows-[1fr_1fr]">
       <div className="relative z-10 text-center lg:self-end lg:pt-12 lg:text-left">
         {/* sem animação de entrada: o título aparece na hora (o mesmo bloco está em index.html).
-            Os 20% entram como pergunta e meta, não como resultado garantido. */}
+            Título e texto escritos pelo Henrique em 31/12/2026. */}
         <p className="mb-5 hidden rounded-full border border-amber-400/45 bg-amber-400/10 px-3.5 py-1 text-[14px] font-semibold text-amber-200 sm:inline-flex">
           Controle financeiro completo para servidor
         </p>
         <h1 className="font-display font-bold leading-[1.08] tracking-[-0.03em] text-white">
-          <span className="block text-[clamp(1.6rem,8.4vw,2.5rem)] sm:text-5xl lg:text-[2.5rem] xl:text-[3.25rem]">E se sobrasse até</span>{' '}
-          <span className="mb-2 mt-1 inline-block -rotate-[1.5deg] whitespace-nowrap rounded-xl bg-gradient-to-r from-[#fde047] to-[#fbbf24] px-[11px] pb-[7px] pt-0.5 text-[clamp(1.9rem,10vw,3rem)] text-navy-900 shadow-[0_12px_34px_-12px_rgba(251,191,36,0.55)] sm:mb-3 sm:mt-2 sm:rounded-2xl sm:px-[18px] sm:pb-2.5 sm:text-6xl lg:-ml-1.5 lg:text-[3.1rem] xl:text-[4.375rem]">
-            20% do teu salário
+          <span className="block text-[clamp(1.4rem,7.7vw,2.5rem)] sm:text-5xl lg:text-[2.5rem] xl:text-[3.25rem]">Servidor, faça sobrar</span>{' '}
+          <span className="mb-2 mt-1 inline-block -rotate-[1.5deg] whitespace-nowrap rounded-xl bg-gradient-to-r from-[#fde047] to-[#fbbf24] px-[11px] pb-[7px] pt-0.5 text-[clamp(1.45rem,8vw,2.6rem)] text-navy-900 shadow-[0_12px_34px_-12px_rgba(251,191,36,0.55)] sm:mb-3 sm:mt-2 sm:rounded-2xl sm:px-[18px] sm:pb-2.5 sm:text-[3.2rem] lg:-ml-1.5 lg:text-[2.6rem] xl:text-[3.5rem]">
+            até 20% do seu salário
           </span>{' '}
-          <span className="block text-[clamp(1.2rem,6.4vw,1.9rem)] sm:text-4xl lg:text-[2.4rem] xl:text-[3.1rem]">
-            <span className="text-[#fde047]">pra investir</span>{' '}
-            <br className="hidden lg:block" />no final do mês?
+          <span className="block text-[clamp(1.15rem,6.4vw,1.9rem)] sm:text-4xl lg:text-[1.95rem] xl:text-[2.5rem]">
+            todo mês, só mandando{' '}
+            <br />mensagem no <span className="text-[#fde047]">WhatsApp</span>
           </span>
         </h1>
       </div>
@@ -185,8 +185,8 @@ export const Hero: React.FC = () => (
 
       {/* no celular o botão vem logo depois do desenho, para caber na primeira tela */}
       <div className="relative z-10 mx-auto -mt-[34px] flex w-full max-w-md flex-col gap-3 text-center lg:mx-0 lg:mt-5 lg:max-w-[440px] lg:flex-row lg:flex-wrap lg:self-start lg:pb-12 lg:text-left xl:max-w-[600px]">
-        <p className="order-2 mt-1 text-[16px] leading-relaxed text-slate-200 lg:order-1 lg:mb-3 lg:mt-0 lg:basis-full lg:pr-10 lg:text-[19px]">
-          Defina a meta, mande os gastos pelo WhatsApp e acompanhe quanto falta.
+        <p className="order-2 mt-1 text-[16px] leading-relaxed text-slate-200 lg:order-1 lg:mb-3 lg:mt-0 lg:basis-full lg:pr-10 lg:text-[17px] xl:text-[18px]">
+          Para investir, quitar dívidas ou viajar sem culpa: você manda texto, áudio ou foto da nota, e o assistente faz todo o controle dos seus gastos por você.
         </p>
         <a href="#planos" data-proxima className="btn-gold order-1 rounded-full px-7 py-4 text-[17px] lg:order-2">
           Quero montar minha meta <ArrowRight className="h-5 w-5" />

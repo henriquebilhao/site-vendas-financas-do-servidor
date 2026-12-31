@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight, Lock, Menu, MessageCircle, ShieldCheck, X } from 'lucide-react';
+import { ArrowRight, Lock, Menu, ShieldCheck, X } from 'lucide-react';
 import { LogoFS } from '../components/LogoFS';
 import { CUPOM, LANCAMENTO_FIM, LINKS } from './data';
-import { AudioBubble, Bubble, DateChip, EncryptionNotice, PdfBubble, PhoneFrame, PhotoBubble, TypingBubble } from './ui';
-import { WaText, msgAlertaMeta, msgMetaBatida, msgTransacao } from './Respostas';
+import { HeroVisual } from './HeroVisual';
 
 /* ---------- Faixa do topo: oferta de lançamento com cronômetro ---------- */
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -148,173 +146,60 @@ export const StickyCta: React.FC = () => {
   );
 };
 
-/* ---------- Conversa animada do hero (rola sem parar, como um chat real) ---------- */
-type Step = { node: (k: string) => React.ReactNode; bot?: boolean };
-
-/* respostas no mesmo formato das mensagens reais do assistente */
-const botMsg = (time: string, text: string) => ({
-  bot: true,
-  node: (k: string) => (
-    <Bubble key={k} from="bot" time={time}>
-      <WaText text={text} />
-    </Bubble>
-  ),
-});
-
-const SCRIPT: Step[] = [
-  { node: (k) => <Bubble key={k} from="me" time="06:52">café 8,50 na padaria antes do expediente</Bubble> },
-  botMsg('06:52', msgTransacao(1032, 'Café na padaria', '8,50', 'out', 'Alimentação')),
-  { node: (k) => <AudioBubble key={k} duration="0:06" time="12:41" caption="almoço 32 e 15 de estacionamento" /> },
-  botMsg('12:41', msgTransacao(1033, 'Almoço', '32,00', 'out', 'Alimentação')),
-  botMsg('12:41', msgTransacao(1034, 'Estacionamento', '15,00', 'out', 'Transporte')),
-  { node: (k) => <PhotoBubble key={k} time="18:20" /> },
-  botMsg('18:20', msgTransacao(1035, 'Supermercado Bom Preço', '184,30', 'out', 'Mercado')),
-  { node: (k) => <PdfBubble key={k} time="19:05" /> },
-  botMsg('19:05', msgTransacao(1036, 'Fatura do cartão', '1.240,00', 'out', 'Cartão de crédito')),
-  { node: (k) => <Bubble key={k} from="me" time="20:12">recebi 960 de renda extra</Bubble> },
-  botMsg('20:12', msgTransacao(1037, 'Renda extra', '960,00', 'in', 'Renda extra')),
-  botMsg('23:10', msgAlertaMeta('Mercado do mês', 86, '1.204,30', '1.400,00', '195,70')),
-  botMsg('23:12', msgMetaBatida('Guardar 20% do salário', '1.012,00', '1.000,00')),
-];
-
-const HeroChat: React.FC = () => {
-  // n = quantas mensagens já foram enviadas (cresce sem parar; o roteiro se repete)
-  // começa com o primeiro gasto já registrado, para o celular não aparecer vazio
-  const [n, setN] = useState(2);
-  const [typing, setTyping] = useState(false);
-
-  useEffect(() => {
-    const step = SCRIPT[n % SCRIPT.length];
-    let t: ReturnType<typeof setTimeout>;
-    if (step.bot) {
-      setTyping(true);
-      t = setTimeout(() => {
-        setTyping(false);
-        setN((c) => c + 1);
-      }, 1300);
-    } else {
-      const fimDoRoteiro = n > 0 && n % SCRIPT.length === 0;
-      t = setTimeout(() => setN((c) => c + 1), fimDoRoteiro ? 3800 : 2800);
-    }
-    return () => clearTimeout(t);
-  }, [n]);
-
-  // guarda só as últimas mensagens na memória; as antigas já saíram da tela rolando
-  const first = Math.max(0, n - 20);
-  const items = [];
-  for (let i = first; i < n; i++) {
-    if (i > 0 && i % SCRIPT.length === 0) items.push(<DateChip key={`d${i}`}>HOJE</DateChip>);
-    items.push(SCRIPT[i % SCRIPT.length].node(`m${i}`));
-  }
-
-  return (
-    <PhoneFrame status={typing ? 'digitando…' : 'online'} scrollKey={`${n}-${typing}`}>
-      {first === 0 && (
-        <>
-          <DateChip>HOJE</DateChip>
-          <EncryptionNotice />
-        </>
-      )}
-      {items}
-      {typing && <TypingBubble key={`t${n}`} />}
-    </PhoneFrame>
-  );
-};
-
-/* ---------- Exemplo da meta: o salário dividido em 80% para o mês e 20% de sobra ----------
-   É só uma conta de exemplo, por isso o rótulo "Exemplo". Não é resultado prometido. */
-const MetaDoSalario: React.FC = () => (
-  <div className="mx-auto mt-5 max-w-md rounded-2xl border border-white/10 bg-navy-950/60 px-4 py-3.5 text-left sm:mt-7 lg:mx-0">
-    <p className="text-[13px] text-slate-300">
-      Exemplo: salário de <b className="font-semibold text-white">R$ 5.000</b>
-    </p>
-    <div className="mt-2 flex h-9 gap-1" aria-hidden>
-      <div className="flex w-4/5 items-center rounded-l-xl rounded-r-md bg-navy-600 px-3 text-[13px] font-semibold text-slate-200">80%</div>
-      <div className="flex w-1/5 items-center justify-center rounded-l-md rounded-r-xl bg-gradient-to-r from-amber-300 to-amber-500 text-[15px] font-extrabold text-slate-950 shadow-[0_0_24px_-2px_rgba(251,191,36,0.6)]">
-        20%
-      </div>
-    </div>
-    <div className="mt-2 flex items-baseline justify-between gap-3 text-[13px]">
-      <span className="text-slate-300">R$ 4.000 para o mês</span>
-      <span className="shrink-0 font-bold text-amber-300">R$ 1.000 de sobra</span>
-    </div>
-  </div>
-);
-
 /* ---------- Hero ---------- */
 export const Hero: React.FC = () => (
-  <section className="relative overflow-hidden bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 pb-20 pt-6 sm:pt-14 lg:pb-28">
-    <div className="hero-grid pointer-events-none absolute inset-0" />
-    <div className="pointer-events-none absolute -top-40 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-blue-700/25 blur-[140px]" />
-    <div className="pointer-events-none absolute right-0 top-1/3 h-[380px] w-[380px] rounded-full bg-amber-500/10 blur-[120px]" />
+  <section className="relative overflow-hidden bg-gradient-to-b from-[#1a3f9c] via-navy-800 to-navy-950 pb-14 pt-4 sm:pt-12 lg:pb-20 lg:pt-14">
+    {/* raios de luz saindo de trás do desenho */}
+    <div
+      className="pointer-events-none absolute inset-0 [--x:50%] [--y:300px] lg:[--x:74%] lg:[--y:46%]"
+      style={{
+        background: 'repeating-conic-gradient(from 5deg at var(--x) var(--y), rgba(147,197,253,0.3) 0deg 11.25deg, transparent 11.25deg 22.5deg)',
+        maskImage: 'radial-gradient(circle at var(--x) var(--y), #000, rgba(0,0,0,0.12) 75%)',
+        WebkitMaskImage: 'radial-gradient(circle at var(--x) var(--y), #000, rgba(0,0,0,0.12) 75%)',
+      }}
+      aria-hidden
+    />
 
-    <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr]">
-      <div className="text-center lg:text-left">
-        {/* sem animação de entrada: o texto do topo aparece na hora (o mesmo bloco está em index.html).
-            O título fala em meta, não em resultado garantido: ninguém pode prometer que vai sobrar. */}
-        <p className="inline-flex rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-[12px] font-semibold text-amber-200 sm:text-[14px]">
+    <div className="relative mx-auto grid max-w-7xl px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-x-10">
+      <div className="text-center lg:self-end lg:text-left">
+        {/* sem animação de entrada: o título aparece na hora (o mesmo bloco está em index.html).
+            Os 20% entram como pergunta e meta, não como resultado garantido. */}
+        <p className="mb-5 hidden rounded-full border border-amber-400/45 bg-amber-400/10 px-3.5 py-1 text-[14px] font-semibold text-amber-200 sm:inline-flex">
           Controle financeiro completo para servidor
         </p>
-        <h1 className="font-display mt-4 font-bold tracking-tight text-white">
-          <span className="block text-[2.1rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem]">
-            Sua meta do mês:
-            <br /> fazer sobrar
-          </span>{' '}
-          <span className="mt-1 block whitespace-nowrap bg-gradient-to-r from-amber-300 via-yellow-300 to-amber-500 bg-clip-text pb-1 text-[clamp(2.6rem,13.4vw,3.75rem)] leading-[1.08] text-transparent sm:text-7xl lg:text-[4.6rem] xl:text-[5.8rem]">
+        <h1 className="font-display font-bold leading-[1.08] tracking-[-0.03em] text-white">
+          <span className="block text-[clamp(1.75rem,9vw,2.6rem)] sm:text-5xl lg:text-[3rem] xl:text-[3.75rem]">E se sobrasse</span>{' '}
+          <span className="my-1.5 inline-block -rotate-[1.5deg] whitespace-nowrap rounded-xl bg-gradient-to-r from-[#fde047] to-[#fbbf24] px-3 pb-1.5 pt-px text-[clamp(2.4rem,12.8vw,3.7rem)] text-navy-900 shadow-[0_12px_34px_-12px_rgba(251,191,36,0.55)] sm:my-2.5 sm:rounded-2xl sm:px-5 sm:pb-2.5 sm:text-7xl lg:-ml-1.5 lg:text-[4rem] xl:text-[5.25rem]">
             20% do salário
-          </span>
+          </span>{' '}
+          <span className="block text-[clamp(1.75rem,9vw,2.6rem)] sm:text-5xl lg:text-[3rem] xl:text-[3.75rem]">no fim do mês?</span>
         </h1>
-
-        <p className="mx-auto mt-3 max-w-xl text-[17px] leading-relaxed text-slate-300 sm:mt-5 sm:text-lg lg:mx-0">
-          Mande seus gastos pelo WhatsApp. O app mostra para onde o dinheiro está indo e quanto ainda sobra, antes de o mês acabar.
-        </p>
-
-        <MetaDoSalario />
-
-        <div
-          className="mt-5 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:justify-center lg:justify-start"
-        >
-          <a href="#planos" data-proxima className="btn-gold rounded-full px-7 py-4 text-[16px]">
-            Quero fazer meu salário sobrar <ArrowRight className="h-5 w-5" />
-          </a>
-          {/* era "Testar 7 dias grátis" (WhatsApp); sem teste grátis desde 24/12/2026, desce direto aos planos */}
-          <a
-            href="#planos"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-7 py-4 text-[16px] font-semibold text-white transition hover:border-white/30 hover:bg-white/5"
-          >
-            Ver planos
-          </a>
-        </div>
-
-        <div
-          className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] text-slate-400 lg:justify-start"
-        >
-          <span className="flex items-center gap-1.5"><Lock className="h-4 w-4 text-amber-400" /> Sem senha de banco ou Gov.br</span>          <span className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-amber-400" /> Planos pagos com garantia de reembolso</span>
-        </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-        className="relative"
-      >
-        <div className="pointer-events-none absolute inset-x-10 top-10 bottom-10 rounded-full bg-blue-600/30 blur-3xl" />
-        <HeroChat />
-        {/* cartões flutuantes */}
-        <div className="float-slow absolute -left-24 top-20 z-10 hidden rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-3 shadow-xl backdrop-blur xl:block">
-          <p className="text-[11px] text-slate-400">Meta de economia</p>
-          <p className="font-display text-xl font-bold text-emerald-400">R$ 820,00</p>
-          <div className="mt-1.5 h-1.5 w-32 overflow-hidden rounded-full bg-white/10">
-            <div className="h-full w-[82%] rounded-full bg-emerald-400" />
-          </div>
-          <p className="mt-1 text-[11px] text-slate-400">82% de R$ 1.000,00</p>
+      <div className="mt-2 sm:mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
+        <HeroVisual />
+      </div>
+
+      {/* no celular o botão vem logo depois do desenho, para caber na primeira tela */}
+      <div className="mx-auto mt-3 flex w-full max-w-md flex-col gap-3 text-center lg:mx-0 lg:mt-6 lg:max-w-none lg:flex-row lg:flex-wrap lg:self-start lg:text-left">
+        <p className="order-2 text-[16px] leading-relaxed text-slate-200 lg:order-1 lg:mb-3 lg:max-w-[520px] lg:shrink-0 lg:basis-full lg:text-[19px]">
+          Defina a meta, mande os gastos pelo WhatsApp e acompanhe quanto falta.
+        </p>
+        <a href="#planos" data-proxima className="btn-gold order-1 rounded-full px-7 py-4 text-[17px] lg:order-2">
+          Quero montar minha meta <ArrowRight className="h-5 w-5" />
+        </a>
+        {/* era "Testar 7 dias grátis" (WhatsApp); sem teste grátis desde 24/12/2026, desce direto aos planos */}
+        <a
+          href="#planos"
+          className="order-3 inline-flex items-center justify-center rounded-full border border-white/20 px-7 py-3.5 text-[16px] font-semibold text-white transition hover:border-white/40 hover:bg-white/5"
+        >
+          Ver planos
+        </a>
+        <div className="order-4 mt-2 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] text-slate-300 lg:basis-full lg:justify-start">
+          <span className="flex items-center gap-1.5"><Lock className="h-4 w-4 text-amber-400" /> Sem senha de banco ou Gov.br</span>
+          <span className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-amber-400" /> Planos pagos com garantia de reembolso</span>
         </div>
-        <div className="float-slower absolute -right-20 top-52 z-10 hidden rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-3 shadow-xl backdrop-blur xl:block">
-          <p className="text-[11px] text-slate-400">Renda extra</p>
-          <p className="font-display text-xl font-bold text-amber-300">+ R$ 960,00</p>
-        </div>
-      </motion.div>
+      </div>
     </div>
   </section>
 );

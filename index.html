@@ -9,6 +9,8 @@
     <meta property="og:description" content="Assistente financeiro inteligente no WhatsApp. Registre despesas e receitas por texto, áudio, foto ou PDF e acompanhe tudo em um dashboard em tempo real." />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/png" href="/logo.png" />
+    <!-- imagem da primeira dobra (a mesma de src/landing/HeroVisual.tsx) -->
+    <link rel="preload" as="image" type="image/webp" href="/hero/servidor-1240.webp" imagesrcset="/hero/servidor-800.webp 800w, /hero/servidor-1240.webp 1240w" imagesizes="(min-width: 1280px) 690px, (min-width: 1024px) 54vw, (min-width: 566px) 566px, 100vw" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -52,16 +54,19 @@
           <span class="font-display text-[17px] font-bold tracking-tight text-white">Finanças do Servidor</span>
         </div>
         <div class="bg-gradient-to-b from-[#1a3f9c] to-navy-900 pb-40">
-          <div class="mx-auto max-w-7xl px-4 pt-4 text-center sm:px-6 sm:pt-12 lg:pt-14 lg:text-left">
+          <div class="mx-auto max-w-7xl px-4 pt-4 text-center sm:px-6 sm:pt-12 lg:pt-24 lg:text-left">
             <p class="mb-5 hidden rounded-full border border-amber-400/45 bg-amber-400/10 px-3.5 py-1 text-[14px] font-semibold text-amber-200 sm:inline-flex">
               Controle financeiro completo para servidor
             </p>
             <h1 class="font-display font-bold leading-[1.08] tracking-[-0.03em] text-white">
-              <span class="block text-[clamp(1.75rem,9vw,2.6rem)] sm:text-5xl lg:text-[3rem] xl:text-[3.75rem]">E se sobrasse</span>
-              <span class="my-1.5 inline-block -rotate-[1.5deg] whitespace-nowrap rounded-xl bg-gradient-to-r from-[#fde047] to-[#fbbf24] px-3 pb-1.5 pt-px text-[clamp(2.4rem,12.2vw,3.7rem)] text-navy-900 shadow-[0_12px_34px_-12px_rgba(251,191,36,0.55)] sm:my-2.5 sm:rounded-2xl sm:px-5 sm:pb-2.5 sm:text-7xl lg:-ml-1.5 lg:text-[4rem] xl:text-[5.25rem]">
-                20% do salário
+              <span class="block text-[clamp(1.6rem,8.4vw,2.5rem)] sm:text-5xl lg:text-[2.5rem] xl:text-[3.25rem]">E se sobrasse até</span>
+              <span class="mb-2 mt-1 inline-block -rotate-[1.5deg] whitespace-nowrap rounded-xl bg-gradient-to-r from-[#fde047] to-[#fbbf24] px-[11px] pb-[7px] pt-0.5 text-[clamp(1.9rem,10vw,3rem)] text-navy-900 shadow-[0_12px_34px_-12px_rgba(251,191,36,0.55)] sm:mb-3 sm:mt-2 sm:rounded-2xl sm:px-[18px] sm:pb-2.5 sm:text-6xl lg:-ml-1.5 lg:text-[3.1rem] xl:text-[4.375rem]">
+                20% do teu salário
               </span>
-              <span class="block text-[clamp(1.75rem,9vw,2.6rem)] sm:text-5xl lg:text-[3rem] xl:text-[3.75rem]">no fim do mês?</span>
+              <span class="block text-[clamp(1.2rem,6.4vw,1.9rem)] sm:text-4xl lg:text-[2.4rem] xl:text-[3.1rem]">
+                <span class="text-[#fde047]">pra investir</span>
+                <br class="hidden lg:block" />no final do mês?
+              </span>
             </h1>
           </div>
         </div>

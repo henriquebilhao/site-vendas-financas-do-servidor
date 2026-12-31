@@ -148,10 +148,10 @@ export const StickyCta: React.FC = () => {
 
 /* ---------- Hero ---------- */
 export const Hero: React.FC = () => (
-  <section className="relative overflow-hidden bg-gradient-to-b from-[#1a3f9c] via-navy-800 to-navy-950 pb-14 pt-4 sm:pt-12 lg:pb-20 lg:pt-14">
+  <section className="relative overflow-hidden bg-gradient-to-b from-[#1a3f9c] via-navy-800 to-navy-950 pb-14 pt-4 sm:pt-12 lg:pb-0 lg:pt-0">
     {/* raios de luz saindo de trás do desenho */}
     <div
-      className="pointer-events-none absolute inset-0 [--x:50%] [--y:300px] lg:[--x:74%] lg:[--y:46%]"
+      className="pointer-events-none absolute inset-0 [--x:50%] [--y:300px] lg:[--x:73%] lg:[--y:50%]"
       style={{
         background: 'repeating-conic-gradient(from 5deg at var(--x) var(--y), rgba(147,197,253,0.3) 0deg 11.25deg, transparent 11.25deg 22.5deg)',
         maskImage: 'radial-gradient(circle at var(--x) var(--y), #000, rgba(0,0,0,0.12) 75%)',
@@ -160,29 +160,32 @@ export const Hero: React.FC = () => (
       aria-hidden
     />
 
-    <div className="relative mx-auto grid max-w-7xl px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-x-10">
-      <div className="text-center lg:self-end lg:text-left">
+    <div className="relative mx-auto grid max-w-7xl px-4 sm:px-6 lg:min-h-[640px] lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-[1fr_1fr]">
+      <div className="relative z-10 text-center lg:self-end lg:pt-12 lg:text-left">
         {/* sem animação de entrada: o título aparece na hora (o mesmo bloco está em index.html).
             Os 20% entram como pergunta e meta, não como resultado garantido. */}
         <p className="mb-5 hidden rounded-full border border-amber-400/45 bg-amber-400/10 px-3.5 py-1 text-[14px] font-semibold text-amber-200 sm:inline-flex">
           Controle financeiro completo para servidor
         </p>
         <h1 className="font-display font-bold leading-[1.08] tracking-[-0.03em] text-white">
-          <span className="block text-[clamp(1.75rem,9vw,2.6rem)] sm:text-5xl lg:text-[3rem] xl:text-[3.75rem]">E se sobrasse</span>{' '}
-          <span className="my-1.5 inline-block -rotate-[1.5deg] whitespace-nowrap rounded-xl bg-gradient-to-r from-[#fde047] to-[#fbbf24] px-3 pb-1.5 pt-px text-[clamp(2.4rem,12.2vw,3.7rem)] text-navy-900 shadow-[0_12px_34px_-12px_rgba(251,191,36,0.55)] sm:my-2.5 sm:rounded-2xl sm:px-5 sm:pb-2.5 sm:text-7xl lg:-ml-1.5 lg:text-[4rem] xl:text-[5.25rem]">
-            20% do salário
+          <span className="block text-[clamp(1.6rem,8.4vw,2.5rem)] sm:text-5xl lg:text-[2.5rem] xl:text-[3.25rem]">E se sobrasse até</span>{' '}
+          <span className="mb-2 mt-1 inline-block -rotate-[1.5deg] whitespace-nowrap rounded-xl bg-gradient-to-r from-[#fde047] to-[#fbbf24] px-[11px] pb-[7px] pt-0.5 text-[clamp(1.9rem,10vw,3rem)] text-navy-900 shadow-[0_12px_34px_-12px_rgba(251,191,36,0.55)] sm:mb-3 sm:mt-2 sm:rounded-2xl sm:px-[18px] sm:pb-2.5 sm:text-6xl lg:-ml-1.5 lg:text-[3.1rem] xl:text-[4.375rem]">
+            20% do teu salário
           </span>{' '}
-          <span className="block text-[clamp(1.75rem,9vw,2.6rem)] sm:text-5xl lg:text-[3rem] xl:text-[3.75rem]">no fim do mês?</span>
+          <span className="block text-[clamp(1.2rem,6.4vw,1.9rem)] sm:text-4xl lg:text-[2.4rem] xl:text-[3.1rem]">
+            <span className="text-[#fde047]">pra investir</span>{' '}
+            <br className="hidden lg:block" />no final do mês?
+          </span>
         </h1>
       </div>
 
-      <div className="mt-2 sm:mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
+      <div className="-mx-4 mt-1.5 sm:mx-0 sm:mt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-10 lg:self-end lg:justify-self-end">
         <HeroVisual />
       </div>
 
       {/* no celular o botão vem logo depois do desenho, para caber na primeira tela */}
-      <div className="mx-auto mt-3 flex w-full max-w-md flex-col gap-3 text-center lg:mx-0 lg:mt-6 lg:max-w-none lg:flex-row lg:flex-wrap lg:self-start lg:text-left">
-        <p className="order-2 text-[16px] leading-relaxed text-slate-200 lg:order-1 lg:mb-3 lg:max-w-[520px] lg:shrink-0 lg:basis-full lg:text-[19px]">
+      <div className="relative z-10 mx-auto -mt-[34px] flex w-full max-w-md flex-col gap-3 text-center lg:mx-0 lg:mt-5 lg:max-w-[440px] lg:flex-row lg:flex-wrap lg:self-start lg:pb-12 lg:text-left xl:max-w-[600px]">
+        <p className="order-2 mt-1 text-[16px] leading-relaxed text-slate-200 lg:order-1 lg:mb-3 lg:mt-0 lg:basis-full lg:pr-10 lg:text-[19px]">
           Defina a meta, mande os gastos pelo WhatsApp e acompanhe quanto falta.
         </p>
         <a href="#planos" data-proxima className="btn-gold order-1 rounded-full px-7 py-4 text-[17px] lg:order-2">

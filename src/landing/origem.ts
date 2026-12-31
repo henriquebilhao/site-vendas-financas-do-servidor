@@ -57,6 +57,9 @@ export function comOrigemHotmart(link: string): string {
   const sck = (origem ?? SEM_MARCACAO).split('|').slice(0, 3).join('|').slice(0, 30).replace(/[|-]+$/, '');
   const url = new URL(link);
   url.searchParams.set('sck', sck);
+  // quem chega do questionário traz src=diagnostico: segue para o relatório da Hotmart
+  const src = limpar(new URLSearchParams(window.location.search).get('src'));
+  if (src) url.searchParams.set('src', src);
   return url.toString();
 }
 
